@@ -54,42 +54,36 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
 
-  <!-- Top Navigation Bar -->
+ <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-30 bg-[#0f1117]/90 backdrop-blur-md border-b border-[#2a2f3d]">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
-      <button onclick="goHome()" class="flex items-center gap-2.5 text-left group focus:outline-none">
-        <div class="w-9 h-9 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 font-display font-bold text-lg group-hover:bg-indigo-500/25 transition">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
+      <button onclick="goHome()" class="flex items-center gap-2 text-left group focus:outline-none shrink-0">
+        <div class="w-8 h-8 rounded-xl bg-indigo-500/15 border border-indigo-500/30 flex items-center justify-center text-indigo-400 font-display font-bold text-base group-hover:bg-indigo-500/25 transition">
           Y
         </div>
         <div>
-          <h1 class="text-sm sm:text-base font-bold text-slate-100 tracking-tight leading-tight">연세대 편입 사회논술 영단어</h1>
-          <p class="text-[11px] text-slate-400 hidden sm:block">2016–2026 기출 주의어휘 · 핵심어휘 · 유의어 완전정복</p>
+          <h1 class="text-xs sm:text-sm font-bold text-slate-100 tracking-tight leading-tight whitespace-nowrap">연세대 편입 사회논술 영단어</h1>
+          <p class="text-[10px] text-slate-400 hidden lg:block whitespace-nowrap">2016–2026 기출 주의어휘 · 핵심어휘 · 유의어</p>
         </div>
       </button>
 
-      <nav class="flex items-center gap-1.5 sm:gap-2">
-        <button id="nav-meaning" onclick="startQuizMode('meaning')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-[#181b24] border border-transparent transition">
+      <nav class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+        <button id="nav-meaning" onclick="startQuizMode('meaning')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-[#181b24] border border-transparent transition whitespace-nowrap">
           30개 뜻 맞히기
         </button>
-        <button id="nav-all-meaning" onclick="startQuizMode('all-meaning')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-[#181b24] border border-transparent transition">
+        <button id="nav-all-meaning" onclick="startQuizMode('all-meaning')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-[#181b24] border border-transparent transition whitespace-nowrap">
           전체 뜻 맞히기
         </button>
-        <button id="nav-synonym" onclick="startQuizMode('synonym')" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-[#181b24] border border-transparent transition">
+        <button id="nav-synonym" onclick="startQuizMode('synonym')" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-[#181b24] border border-transparent transition whitespace-nowrap">
           30개 유의어 4지선다
         </button>
-        <button id="nav-all" onclick="startMasteryMode()" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-[#181b24] border border-transparent transition">
+        <button id="nav-all" onclick="startMasteryMode()" class="px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-[#181b24] border border-transparent transition whitespace-nowrap">
           전체 암기 (유의어 포함)
         </button>
-
-        <button id="nav-all" onclick="startMasteryMode()" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-[#181b24] border border-transparent transition">
-          전체 암기 (유의어 포함)
-        </button>
-        <!-- ▼ 여기부터 추가 ▼ -->
-        <button id="nav-sync" onclick="openSyncModal()" title="기기 간 클라우드 동기화" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-[#181b24] hover:bg-[#1f2330] text-slate-300 border border-[#2a2f3d] transition flex items-center gap-1.5">
+        <button id="nav-sync" onclick="openSyncModal()" title="기기 간 클라우드 동기화" class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#181b24] hover:bg-[#1f2330] text-slate-300 border border-[#2a2f3d] transition flex items-center gap-1.5 whitespace-nowrap shrink-0">
           <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
-          <span class="hidden md:inline">동기화</span>
+          <span class="hidden sm:inline">동기화</span>
         </button>
-        
       </nav>
     </div>
   </header>
@@ -2735,21 +2729,21 @@
       return VOCAB_DATA.filter(item => item.shortCat === cat);
     }
 
-    function updateNavHighlight() {
+function updateNavHighlight() {
       const navIds = ['nav-meaning', 'nav-all-meaning', 'nav-synonym', 'nav-all'];
       navIds.forEach(id => {
         const el = document.getElementById(id);
         if (!el) return;
-        el.className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-[#181b24] border border-transparent transition';
+        el.className = 'px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-300 hover:text-white hover:bg-[#181b24] border border-transparent transition whitespace-nowrap';
       });
       if (state.view === 'quiz' && state.quizType === 'meaning') {
-        document.getElementById('nav-meaning').className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-indigo-300 bg-indigo-500/15 border border-indigo-500/30 transition';
+        document.getElementById('nav-meaning').className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold text-indigo-300 bg-indigo-500/15 border border-indigo-500/30 transition whitespace-nowrap';
       } else if (state.view === 'quiz' && state.quizType === 'all-meaning') {
-        document.getElementById('nav-all-meaning').className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-indigo-300 bg-indigo-500/15 border border-indigo-500/30 transition';
+        document.getElementById('nav-all-meaning').className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold text-indigo-300 bg-indigo-500/15 border border-indigo-500/30 transition whitespace-nowrap';
       } else if (state.view === 'quiz' && state.quizType === 'synonym') {
-        document.getElementById('nav-synonym').className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-indigo-300 bg-indigo-500/15 border border-indigo-500/30 transition';
+        document.getElementById('nav-synonym').className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold text-indigo-300 bg-indigo-500/15 border border-indigo-500/30 transition whitespace-nowrap';
       } else if (state.view === 'mastery') {
-        document.getElementById('nav-all').className = 'px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-indigo-300 bg-indigo-500/15 border border-indigo-500/30 transition';
+        document.getElementById('nav-all').className = 'px-2.5 py-1.5 rounded-lg text-xs font-semibold text-indigo-300 bg-indigo-500/15 border border-indigo-500/30 transition whitespace-nowrap';
       }
     }
 
