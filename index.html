@@ -79,6 +79,16 @@
         <button id="nav-all" onclick="startMasteryMode()" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-[#181b24] border border-transparent transition">
           전체 암기 (유의어 포함)
         </button>
+
+        <button id="nav-all" onclick="startMasteryMode()" class="px-3 py-1.5 rounded-lg text-xs sm:text-sm font-medium text-slate-300 hover:text-white hover:bg-[#181b24] border border-transparent transition">
+          전체 암기 (유의어 포함)
+        </button>
+        <!-- ▼ 여기부터 추가 ▼ -->
+        <button id="nav-sync" onclick="openSyncModal()" title="기기 간 클라우드 동기화" class="px-2.5 py-1.5 rounded-lg text-xs sm:text-sm font-medium bg-[#181b24] hover:bg-[#1f2330] text-slate-300 border border-[#2a2f3d] transition flex items-center gap-1.5">
+          <span id="sync-status-dot" class="w-2 h-2 rounded-full bg-slate-500"></span>
+          <span class="hidden md:inline">동기화</span>
+        </button>
+        
       </nav>
     </div>
   </header>
@@ -88,6 +98,44 @@
     <!-- Dynamic Views Injected Here -->
   </main>
 
+<!-- Cloud Sync Modal -->
+  <div id="sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
+    <div class="bg-[#181b24] border border-[#2a2f3d] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-white flex items-center gap-2">
+          <span>☁️ GitHub Gist 기기 간 자동 동기화</span>
+        </h3>
+        <button onclick="closeSyncModal()" class="text-slate-400 hover:text-white text-sm px-2 py-1">✕</button>
+      </div>
+      <p class="text-xs text-slate-400 leading-relaxed">
+        발급받으신 GitHub 토큰(<code class="text-indigo-300">gist</code> 권한)을 입력하면 PC·태블릿·스마트폰 어디서 접속하든 암기 현황이 자동으로 동기화됩니다.
+      </p>
+      <div class="space-y-2">
+        <label class="block text-xs font-semibold text-slate-300">GitHub Personal Access Token</label>
+        <input
+          type="password"
+          id="gistTokenInput"
+          placeholder="ghp_xxxxxxxxxxxxxxxxxxxx"
+          class="w-full bg-[#0f1117] border border-[#2a2f3d] focus:border-indigo-500 rounded-xl px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-600 focus:outline-none"
+        />
+        <p id="sync-modal-status" class="text-[11px] text-slate-400"></p>
+      </div>
+      <div class="flex items-center justify-between gap-2 pt-2">
+        <button onclick="disconnectGistSync()" class="px-3.5 py-2 rounded-xl bg-[#0f1117] hover:bg-rose-950/40 text-rose-400 border border-[#2a2f3d] text-xs font-medium transition">
+          연결 해제
+        </button>
+        <div class="flex items-center gap-2">
+          <button onclick="closeSyncModal()" class="px-4 py-2 rounded-xl bg-[#0f1117] hover:bg-[#1f2330] text-slate-300 border border-[#2a2f3d] text-xs font-medium transition">
+            닫기
+          </button>
+          <button onclick="connectGistSync()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition">
+            연결 및 동기화
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+  
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 transition-opacity duration-200 bg-[#1f2330] border border-[#2a2f3d] text-slate-100 text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xl">
   </div>
@@ -3554,6 +3602,168 @@
       }
     });
 
+// =========================================================================
+    // GITHUB GIST CLOUD SYNC
+    // =========================================================================
+    const STORAGE_KEY_GIST_TOKEN = 'yonsei_vocab_gist_token_v1';
+    const STORAGE_KEY_GIST_ID = 'yonsei_vocab_gist_id_v1';
+    const GIST_FILENAME = 'yonsei_vocab_progress.json';
+
+    state.gistToken = localStorage.getItem(STORAGE_KEY_GIST_TOKEN) || '';
+    state.gistId = localStorage.getItem(STORAGE_KEY_GIST_ID) || '';
+    state.syncState = 'idle';
+
+    function updateSyncIndicator() {
+      const dot = document.getElementById('sync-status-dot');
+      if (!dot) return;
+      if (!state.gistToken) dot.className = 'w-2 h-2 rounded-full bg-slate-500';
+      else if (state.syncState === 'syncing') dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+      else if (state.syncState === 'synced') dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+      else if (state.syncState === 'error') dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+      else dot.className = 'w-2 h-2 rounded-full bg-indigo-400';
+    }
+
+    function openSyncModal() {
+      const modal = document.getElementById('sync-modal');
+      document.getElementById('gistTokenInput').value = state.gistToken;
+      document.getElementById('sync-modal-status').textContent = state.gistToken
+        ? (state.gistId ? `✅ 클라우드 연결됨 (Gist ID: ${state.gistId.slice(0, 8)}...)` : '⏳ 연결 및 동기화를 눌러주세요.')
+        : '현재 이 브라우저에만 저장 중입니다.';
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSyncModal() {
+      const modal = document.getElementById('sync-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function findOrCreateVocabGist(token) {
+      const headers = {
+        'Authorization': `token ${token}`,
+        'Accept': 'application/vnd.github.v3+json',
+        'Content-Type': 'application/json'
+      };
+      const listRes = await fetch('https://api.github.com/gists?per_page=100', { headers });
+      if (!listRes.ok) throw new Error('토큰 인증 실패');
+      const gists = await listRes.json();
+      const found = gists.find(g => g.files && g.files[GIST_FILENAME]);
+      if (found) return found;
+
+      const payload = { knownIds: [...state.knownIds], reviewIds: [...state.reviewIds], updatedAt: new Date().toISOString() };
+      const createRes = await fetch('https://api.github.com/gists', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          description: '연세대 편입 사회논술 영단어 학습 기록 자동 동기화',
+          public: false,
+          files: { [GIST_FILENAME]: { content: JSON.stringify(payload, null, 2) } }
+        })
+      });
+      if (!createRes.ok) throw new Error('Gist 생성 실패');
+      return await createRes.json();
+    }
+
+    async function pullFromGist(silent = false) {
+      if (!state.gistToken) return;
+      state.syncState = 'syncing';
+      updateSyncIndicator();
+      try {
+        const gist = await findOrCreateVocabGist(state.gistToken);
+        state.gistId = gist.id;
+        localStorage.setItem(STORAGE_KEY_GIST_ID, gist.id);
+
+        const detailRes = await fetch(`https://api.github.com/gists/${gist.id}`, {
+          headers: { 'Authorization': `token ${state.gistToken}`, 'Accept': 'application/vnd.github.v3+json' }
+        });
+        if (!detailRes.ok) throw new Error('불러오기 실패');
+        const detail = await detailRes.json();
+        const raw = detail.files?.[GIST_FILENAME]?.content;
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.knownIds)) {
+            state.knownIds = new Set(parsed.knownIds);
+            localStorage.setItem(STORAGE_KEY_KNOWN, JSON.stringify([...state.knownIds]));
+          }
+          if (Array.isArray(parsed.reviewIds)) {
+            state.reviewIds = new Set(parsed.reviewIds);
+            localStorage.setItem(STORAGE_KEY_REVIEW, JSON.stringify([...state.reviewIds]));
+          }
+        }
+        state.syncState = 'synced';
+        updateSyncIndicator();
+        if (!silent) showToast('☁️ 클라우드 학습 기록을 불러왔습니다.');
+        if (state.view === 'home') renderHome();
+        else if (state.view === 'mastery') renderMastery();
+      } catch (err) {
+        state.syncState = 'error';
+        updateSyncIndicator();
+        if (!silent) showToast('⚠️ 동기화 실패: 토큰 권한(gist)을 확인해주세요.');
+      }
+    }
+
+    async function pushToGist() {
+      if (!state.gistToken) return;
+      state.syncState = 'syncing';
+      updateSyncIndicator();
+      try {
+        if (!state.gistId) {
+          const gist = await findOrCreateVocabGist(state.gistToken);
+          state.gistId = gist.id;
+          localStorage.setItem(STORAGE_KEY_GIST_ID, gist.id);
+        }
+        const payload = { knownIds: [...state.knownIds], reviewIds: [...state.reviewIds], updatedAt: new Date().toISOString() };
+        const res = await fetch(`https://api.github.com/gists/${state.gistId}`, {
+          method: 'PATCH',
+          headers: { 'Authorization': `token ${state.gistToken}`, 'Accept': 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({ files: { [GIST_FILENAME]: { content: JSON.stringify(payload, null, 2) } } })
+        });
+        if (!res.ok) throw new Error('저장 실패');
+        state.syncState = 'synced';
+        updateSyncIndicator();
+      } catch (err) {
+        state.syncState = 'error';
+        updateSyncIndicator();
+      }
+    }
+
+    async function connectGistSync() {
+      const token = document.getElementById('gistTokenInput').value.trim();
+      if (!token) return showToast('토큰을 입력해주세요.');
+      state.gistToken = token;
+      state.gistId = '';
+      localStorage.setItem(STORAGE_KEY_GIST_TOKEN, token);
+      localStorage.removeItem(STORAGE_KEY_GIST_ID);
+      await pullFromGist(false);
+      if (state.syncState === 'synced') {
+        await pushToGist();
+        closeSyncModal();
+      }
+    }
+
+    function disconnectGistSync() {
+      state.gistToken = '';
+      state.gistId = '';
+      state.syncState = 'idle';
+      localStorage.removeItem(STORAGE_KEY_GIST_TOKEN);
+      localStorage.removeItem(STORAGE_KEY_GIST_ID);
+      updateSyncIndicator();
+      closeSyncModal();
+      showToast('클라우드 동기화 연결이 해제되었습니다.');
+    }
+
+    // 기존 saveProgress 덮어쓰기 (로컬 저장 + 자동 클라우드 업로드)
+    const _origSaveProgress = saveProgress;
+    saveProgress = function () {
+      _origSaveProgress();
+      clearTimeout(window._gistPushTimer);
+      window._gistPushTimer = setTimeout(() => pushToGist(), 600);
+    };
+
+    updateSyncIndicator();
+    if (state.gistToken) pullFromGist(true);
+    
     // Initial Render
     goHome();
   </script>
