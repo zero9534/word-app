@@ -54,7 +54,7 @@
 </head>
 <body class="min-h-screen flex flex-col selection:bg-indigo-500/30 selection:text-indigo-200">
 
- <!-- Top Navigation Bar -->
+  <!-- Top Navigation Bar -->
   <header class="sticky top-0 z-30 bg-[#0f1117]/90 backdrop-blur-md border-b border-[#2a2f3d]">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-2">
       <button onclick="goHome()" class="flex items-center gap-2 text-left group focus:outline-none shrink-0">
@@ -93,7 +93,7 @@
     <!-- Dynamic Views Injected Here -->
   </main>
 
-<!-- Cloud Sync Modal -->
+  <!-- Cloud Sync Modal -->
   <div id="sync-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/70 backdrop-blur-sm p-4">
     <div class="bg-[#181b24] border border-[#2a2f3d] rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl animate-fade-in">
       <div class="flex items-center justify-between">
@@ -130,7 +130,7 @@
       </div>
     </div>
   </div>
-  
+
   <!-- Toast Notification -->
   <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 transition-opacity duration-200 bg-[#1f2330] border border-[#2a2f3d] text-slate-100 text-xs sm:text-sm px-4 py-2.5 rounded-xl shadow-xl">
   </div>
@@ -2149,7 +2149,7 @@
     ];
 
     // =========================================================================
-    // 1-2. ADDITIONAL VOCABULARY MERGE (NO UI/FEATURE CHANGES)
+    // 1-2. ADDITIONAL VOCABULARY MERGE
     // =========================================================================
     const EXTRA_VOCAB_LIST = [
       // 정치·사회
@@ -2344,7 +2344,7 @@
     ];
 
     // =========================================================================
-    // 1-3. USER NEW VOCABULARY MERGE (DEDUPLICATED & TYPO-CORRECTED)
+    // 1-3. USER NEW VOCABULARY MERGE (DEDUPLICATED & SYNONYMS PROMOTED TO CARDS)
     // =========================================================================
     const USER_ADDED_VOCAB_LIST = [
       // 사회·정치·제도
@@ -2589,7 +2589,6 @@
       VOCAB_DATA.forEach(item => {
         const fullKey = item.word.toLowerCase();
         existingMap.set(fullKey, item);
-        // 'Account for (Take into account)', 'Execute / Execution', 'Norms' 등 변형/복수형 호환 처리
         const baseKey = fullKey.split('(')[0].trim();
         if (!existingMap.has(baseKey)) {
           existingMap.set(baseKey, item);
@@ -2634,7 +2633,7 @@
         }
       });
 
-      // 3. 사용자 신규 요청 단어 리스트 병합 (중복은 뜻/유의어만 병합, 신규 단어만 추가)
+      // 3. 사용자 신규 요청 표제어 병합
       let userIdx = 1;
       USER_ADDED_VOCAB_LIST.forEach(entry => {
         const key = entry.word.toLowerCase();
@@ -2666,21 +2665,70 @@
           existingMap.set(key, newItem);
         }
       });
+
+      // 4. 모든 단어의 하위 유의어들도 중복 제외 후 독립된 단일 단어 카드로 추가하여 퀴즈에 단독 출제되도록 확장
+      let synCardIdx = 1;
+      const baseSnapshot = [...VOCAB_DATA];
+      baseSnapshot.forEach(parentItem => {
+        if (!parentItem.synonyms || parentItem.synonyms.length === 0) return;
+        parentItem.synonyms.forEach(synObj => {
+          const synKey = synObj.en.trim().toLowerCase();
+          if (!synKey) return;
+
+          if (existingMap.has(synKey)) {
+            const target = existingMap.get(synKey);
+            if (synObj.ko && !target.koreanMeanings.includes(synObj.ko)) {
+              target.koreanMeanings.push(synObj.ko);
+            }
+            const targetSynSet = new Set(target.synonyms.map(s => s.en.toLowerCase()));
+            const parentBase = parentItem.word.split('(')[0].trim();
+            if (!targetSynSet.has(parentBase.toLowerCase()) && parentBase.toLowerCase() !== synKey) {
+              target.synonyms.push({ en: parentBase, ko: parentItem.koreanMeanings[0] || '' });
+            }
+          } else {
+            const formattedSyn = synObj.en.trim().charAt(0).toUpperCase() + synObj.en.trim().slice(1);
+            const parentBase = parentItem.word.split('(')[0].trim();
+            const relatedSyns = [{ en: parentBase, ko: parentItem.koreanMeanings[0] || '' }];
+            parentItem.synonyms.forEach(sibling => {
+              if (sibling.en.trim().toLowerCase() !== synKey) {
+                relatedSyns.push({ en: sibling.en, ko: sibling.ko });
+              }
+            });
+
+            const newSynCard = {
+              id: `syn_${synCardIdx++}`,
+              word: formattedSyn,
+              category: parentItem.category,
+              shortCat: parentItem.shortCat,
+              koreanMeanings: synObj.ko ? [synObj.ko] : [...parentItem.koreanMeanings],
+              synonyms: relatedSyns
+            };
+            VOCAB_DATA.push(newSynCard);
+            existingMap.set(synKey, newSynCard);
+          }
+        });
+      });
     })();
 
     // =========================================================================
-    // 2. STATE MANAGEMENT & STORAGE
+    // 2. STATE MANAGEMENT & STORAGE (LOCAL + GITHUB GIST CLOUD SYNC)
     // =========================================================================
     const STORAGE_KEY_KNOWN = 'yonsei_vocab_known_v1';
     const STORAGE_KEY_REVIEW = 'yonsei_vocab_review_v1';
+    const STORAGE_KEY_GIST_TOKEN = 'yonsei_vocab_gist_token_v1';
+    const STORAGE_KEY_GIST_ID = 'yonsei_vocab_gist_id_v1';
+    const GIST_FILENAME = 'yonsei_vocab_progress.json';
 
     let state = {
       view: 'home', // 'home' | 'quiz' | 'mastery'
       knownIds: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_KNOWN) || '[]')),
       reviewIds: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_REVIEW) || '[]')),
       selectedCategory: 'ALL',
+      gistToken: localStorage.getItem(STORAGE_KEY_GIST_TOKEN) || '',
+      gistId: localStorage.getItem(STORAGE_KEY_GIST_ID) || '',
+      syncState: 'idle', // 'idle' | 'syncing' | 'synced' | 'error'
       
-      // Quiz Mode State ('meaning' | 'synonym')
+      // Quiz Mode State ('meaning' | 'all-meaning' | 'synonym')
       quizType: 'meaning',
       quizQuestions: [],
       quizIndex: 0,
@@ -2698,9 +2746,190 @@
       masteryOnlyReview: false,
     };
 
+    function updateSyncIndicator() {
+      const dot = document.getElementById('sync-status-dot');
+      if (!dot) return;
+      if (!state.gistToken) {
+        dot.className = 'w-2 h-2 rounded-full bg-slate-500';
+      } else if (state.syncState === 'syncing') {
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+      } else if (state.syncState === 'synced') {
+        dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
+      } else if (state.syncState === 'error') {
+        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-indigo-400';
+      }
+    }
+
+    function openSyncModal() {
+      const modal = document.getElementById('sync-modal');
+      const input = document.getElementById('gistTokenInput');
+      const statusEl = document.getElementById('sync-modal-status');
+      input.value = state.gistToken;
+      if (state.gistToken) {
+        statusEl.textContent = state.gistId
+          ? `✅ 클라우드 연결됨 (Gist ID: ${state.gistId.slice(0, 8)}...)`
+          : '⏳ 토큰 저장됨 — 연결 및 동기화를 눌러주세요.';
+      } else {
+        statusEl.textContent = '현재 이 브라우저에만 저장 중입니다.';
+      }
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeSyncModal() {
+      const modal = document.getElementById('sync-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    async function findOrCreateVocabGist(token) {
+      const headers = {
+        'Authorization': `token ${token}`,
+        'Accept': 'application/vnd.github.v3+json',
+        'Content-Type': 'application/json'
+      };
+      const listRes = await fetch('https://api.github.com/gists?per_page=100', { headers });
+      if (!listRes.ok) throw new Error('토큰 인증 실패');
+      const gists = await listRes.json();
+      const found = gists.find(g => g.files && g.files[GIST_FILENAME]);
+      if (found) {
+        return found;
+      }
+      const payload = {
+        knownIds: [...state.knownIds],
+        reviewIds: [...state.reviewIds],
+        updatedAt: new Date().toISOString()
+      };
+      const createRes = await fetch('https://api.github.com/gists', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          description: '연세대 편입 사회논술 영단어 학습 기록 자동 동기화',
+          public: false,
+          files: {
+            [GIST_FILENAME]: { content: JSON.stringify(payload, null, 2) }
+          }
+        })
+      });
+      if (!createRes.ok) throw new Error('Gist 생성 실패');
+      return await createRes.json();
+    }
+
+    async function pullFromGist(silent = false) {
+      if (!state.gistToken) return;
+      state.syncState = 'syncing';
+      updateSyncIndicator();
+      try {
+        const gist = await findOrCreateVocabGist(state.gistToken);
+        state.gistId = gist.id;
+        localStorage.setItem(STORAGE_KEY_GIST_ID, gist.id);
+
+        const detailRes = await fetch(`https://api.github.com/gists/${gist.id}`, {
+          headers: {
+            'Authorization': `token ${state.gistToken}`,
+            'Accept': 'application/vnd.github.v3+json'
+          }
+        });
+        if (!detailRes.ok) throw new Error('데이터 불러오기 실패');
+        const detail = await detailRes.json();
+        const raw = detail.files && detail.files[GIST_FILENAME] && detail.files[GIST_FILENAME].content;
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed.knownIds)) {
+            state.knownIds = new Set(parsed.knownIds);
+            localStorage.setItem(STORAGE_KEY_KNOWN, JSON.stringify([...state.knownIds]));
+          }
+          if (Array.isArray(parsed.reviewIds)) {
+            state.reviewIds = new Set(parsed.reviewIds);
+            localStorage.setItem(STORAGE_KEY_REVIEW, JSON.stringify([...state.reviewIds]));
+          }
+        }
+        state.syncState = 'synced';
+        updateSyncIndicator();
+        if (!silent) showToast('☁️ 클라우드 학습 기록을 불러왔습니다.');
+        if (state.view === 'home') renderHome();
+        else if (state.view === 'mastery') renderMastery();
+      } catch (err) {
+        state.syncState = 'error';
+        updateSyncIndicator();
+        if (!silent) showToast('⚠️ 동기화 실패: 토큰 권한(gist)을 확인해주세요.');
+      }
+    }
+
+    async function pushToGist() {
+      if (!state.gistToken) return;
+      state.syncState = 'syncing';
+      updateSyncIndicator();
+      try {
+        if (!state.gistId) {
+          const gist = await findOrCreateVocabGist(state.gistToken);
+          state.gistId = gist.id;
+          localStorage.setItem(STORAGE_KEY_GIST_ID, gist.id);
+        }
+        const payload = {
+          knownIds: [...state.knownIds],
+          reviewIds: [...state.reviewIds],
+          updatedAt: new Date().toISOString()
+        };
+        const res = await fetch(`https://api.github.com/gists/${state.gistId}`, {
+          method: 'PATCH',
+          headers: {
+            'Authorization': `token ${state.gistToken}`,
+            'Accept': 'application/vnd.github.v3+json',
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify({
+            files: {
+              [GIST_FILENAME]: { content: JSON.stringify(payload, null, 2) }
+            }
+          })
+        });
+        if (!res.ok) throw new Error('저장 실패');
+        state.syncState = 'synced';
+        updateSyncIndicator();
+      } catch (err) {
+        state.syncState = 'error';
+        updateSyncIndicator();
+      }
+    }
+
+    async function connectGistSync() {
+      const token = document.getElementById('gistTokenInput').value.trim();
+      if (!token) {
+        showToast('토큰을 입력해주세요.');
+        return;
+      }
+      state.gistToken = token;
+      state.gistId = '';
+      localStorage.setItem(STORAGE_KEY_GIST_TOKEN, token);
+      localStorage.removeItem(STORAGE_KEY_GIST_ID);
+      await pullFromGist(false);
+      if (state.syncState === 'synced') {
+        await pushToGist();
+        closeSyncModal();
+      }
+    }
+
+    function disconnectGistSync() {
+      state.gistToken = '';
+      state.gistId = '';
+      state.syncState = 'idle';
+      localStorage.removeItem(STORAGE_KEY_GIST_TOKEN);
+      localStorage.removeItem(STORAGE_KEY_GIST_ID);
+      updateSyncIndicator();
+      closeSyncModal();
+      showToast('클라우드 동기화 연결이 해제되었습니다.');
+    }
+
     function saveProgress() {
       localStorage.setItem(STORAGE_KEY_KNOWN, JSON.stringify([...state.knownIds]));
       localStorage.setItem(STORAGE_KEY_REVIEW, JSON.stringify([...state.reviewIds]));
+      clearTimeout(window._gistPushTimer);
+      window._gistPushTimer = setTimeout(() => {
+        pushToGist();
+      }, 600);
     }
 
     function showToast(msg) {
@@ -2729,7 +2958,7 @@
       return VOCAB_DATA.filter(item => item.shortCat === cat);
     }
 
-function updateNavHighlight() {
+    function updateNavHighlight() {
       const navIds = ['nav-meaning', 'nav-all-meaning', 'nav-synonym', 'nav-all'];
       navIds.forEach(id => {
         const el = document.getElementById(id);
@@ -2792,7 +3021,7 @@ function updateNavHighlight() {
                   총 ${totalWords}개 기출 핵심 어휘 & 유의어
                 </h2>
                 <p class="text-sm text-slate-400 max-w-xl leading-relaxed">
-                  토익과 다르게 해석되는 PART 1 주의 어휘·숙어 25개부터 사회과학 핵심 어휘와 유의어 ${totalWords - 25}개까지 한 번에 훈련하세요.
+                  토익과 다르게 해석되는 PART 1 주의 어휘·숙어부터 사회과학 핵심 어휘와 개별 확장된 유의어 ${totalWords}개까지 한 번에 훈련하세요.
                 </p>
               </div>
 
@@ -3035,7 +3264,7 @@ function updateNavHighlight() {
       state.quizQuestions = selectedWords.map(target => {
         if (type === 'meaning' || type === 'all-meaning') {
           const correctText = target.koreanMeanings.join(', ');
-          const distractors = shuffleArray(VOCAB_DATA.filter(w => w.id !== target.id))
+          const distractors = shuffleArray(VOCAB_DATA.filter(w => w.id !== target.id && w.koreanMeanings.join(', ') !== correctText))
             .slice(0, 3)
             .map(w => w.koreanMeanings.join(', '));
           const options = shuffleArray([
@@ -3049,7 +3278,6 @@ function updateNavHighlight() {
           const targetSynSet = new Set(target.synonyms.map(s => s.en.toLowerCase()));
           targetSynSet.add(target.word.toLowerCase());
 
-          // Collect all distinct synonyms from other words
           const otherSyns = [];
           VOCAB_DATA.forEach(w => {
             if (w.id === target.id) return;
@@ -3597,170 +3825,12 @@ function updateNavHighlight() {
       }
     });
 
-// =========================================================================
-    // GITHUB GIST CLOUD SYNC
-    // =========================================================================
-    const STORAGE_KEY_GIST_TOKEN = 'yonsei_vocab_gist_token_v1';
-    const STORAGE_KEY_GIST_ID = 'yonsei_vocab_gist_id_v1';
-    const GIST_FILENAME = 'yonsei_vocab_progress.json';
-
-    state.gistToken = localStorage.getItem(STORAGE_KEY_GIST_TOKEN) || '';
-    state.gistId = localStorage.getItem(STORAGE_KEY_GIST_ID) || '';
-    state.syncState = 'idle';
-
-    function updateSyncIndicator() {
-      const dot = document.getElementById('sync-status-dot');
-      if (!dot) return;
-      if (!state.gistToken) dot.className = 'w-2 h-2 rounded-full bg-slate-500';
-      else if (state.syncState === 'syncing') dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
-      else if (state.syncState === 'synced') dot.className = 'w-2 h-2 rounded-full bg-emerald-400';
-      else if (state.syncState === 'error') dot.className = 'w-2 h-2 rounded-full bg-rose-500';
-      else dot.className = 'w-2 h-2 rounded-full bg-indigo-400';
-    }
-
-    function openSyncModal() {
-      const modal = document.getElementById('sync-modal');
-      document.getElementById('gistTokenInput').value = state.gistToken;
-      document.getElementById('sync-modal-status').textContent = state.gistToken
-        ? (state.gistId ? `✅ 클라우드 연결됨 (Gist ID: ${state.gistId.slice(0, 8)}...)` : '⏳ 연결 및 동기화를 눌러주세요.')
-        : '현재 이 브라우저에만 저장 중입니다.';
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeSyncModal() {
-      const modal = document.getElementById('sync-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    async function findOrCreateVocabGist(token) {
-      const headers = {
-        'Authorization': `token ${token}`,
-        'Accept': 'application/vnd.github.v3+json',
-        'Content-Type': 'application/json'
-      };
-      const listRes = await fetch('https://api.github.com/gists?per_page=100', { headers });
-      if (!listRes.ok) throw new Error('토큰 인증 실패');
-      const gists = await listRes.json();
-      const found = gists.find(g => g.files && g.files[GIST_FILENAME]);
-      if (found) return found;
-
-      const payload = { knownIds: [...state.knownIds], reviewIds: [...state.reviewIds], updatedAt: new Date().toISOString() };
-      const createRes = await fetch('https://api.github.com/gists', {
-        method: 'POST',
-        headers,
-        body: JSON.stringify({
-          description: '연세대 편입 사회논술 영단어 학습 기록 자동 동기화',
-          public: false,
-          files: { [GIST_FILENAME]: { content: JSON.stringify(payload, null, 2) } }
-        })
-      });
-      if (!createRes.ok) throw new Error('Gist 생성 실패');
-      return await createRes.json();
-    }
-
-    async function pullFromGist(silent = false) {
-      if (!state.gistToken) return;
-      state.syncState = 'syncing';
-      updateSyncIndicator();
-      try {
-        const gist = await findOrCreateVocabGist(state.gistToken);
-        state.gistId = gist.id;
-        localStorage.setItem(STORAGE_KEY_GIST_ID, gist.id);
-
-        const detailRes = await fetch(`https://api.github.com/gists/${gist.id}`, {
-          headers: { 'Authorization': `token ${state.gistToken}`, 'Accept': 'application/vnd.github.v3+json' }
-        });
-        if (!detailRes.ok) throw new Error('불러오기 실패');
-        const detail = await detailRes.json();
-        const raw = detail.files?.[GIST_FILENAME]?.content;
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed.knownIds)) {
-            state.knownIds = new Set(parsed.knownIds);
-            localStorage.setItem(STORAGE_KEY_KNOWN, JSON.stringify([...state.knownIds]));
-          }
-          if (Array.isArray(parsed.reviewIds)) {
-            state.reviewIds = new Set(parsed.reviewIds);
-            localStorage.setItem(STORAGE_KEY_REVIEW, JSON.stringify([...state.reviewIds]));
-          }
-        }
-        state.syncState = 'synced';
-        updateSyncIndicator();
-        if (!silent) showToast('☁️ 클라우드 학습 기록을 불러왔습니다.');
-        if (state.view === 'home') renderHome();
-        else if (state.view === 'mastery') renderMastery();
-      } catch (err) {
-        state.syncState = 'error';
-        updateSyncIndicator();
-        if (!silent) showToast('⚠️ 동기화 실패: 토큰 권한(gist)을 확인해주세요.');
-      }
-    }
-
-    async function pushToGist() {
-      if (!state.gistToken) return;
-      state.syncState = 'syncing';
-      updateSyncIndicator();
-      try {
-        if (!state.gistId) {
-          const gist = await findOrCreateVocabGist(state.gistToken);
-          state.gistId = gist.id;
-          localStorage.setItem(STORAGE_KEY_GIST_ID, gist.id);
-        }
-        const payload = { knownIds: [...state.knownIds], reviewIds: [...state.reviewIds], updatedAt: new Date().toISOString() };
-        const res = await fetch(`https://api.github.com/gists/${state.gistId}`, {
-          method: 'PATCH',
-          headers: { 'Authorization': `token ${state.gistToken}`, 'Accept': 'application/vnd.github.v3+json', 'Content-Type': 'application/json' },
-          body: JSON.stringify({ files: { [GIST_FILENAME]: { content: JSON.stringify(payload, null, 2) } } })
-        });
-        if (!res.ok) throw new Error('저장 실패');
-        state.syncState = 'synced';
-        updateSyncIndicator();
-      } catch (err) {
-        state.syncState = 'error';
-        updateSyncIndicator();
-      }
-    }
-
-    async function connectGistSync() {
-      const token = document.getElementById('gistTokenInput').value.trim();
-      if (!token) return showToast('토큰을 입력해주세요.');
-      state.gistToken = token;
-      state.gistId = '';
-      localStorage.setItem(STORAGE_KEY_GIST_TOKEN, token);
-      localStorage.removeItem(STORAGE_KEY_GIST_ID);
-      await pullFromGist(false);
-      if (state.syncState === 'synced') {
-        await pushToGist();
-        closeSyncModal();
-      }
-    }
-
-    function disconnectGistSync() {
-      state.gistToken = '';
-      state.gistId = '';
-      state.syncState = 'idle';
-      localStorage.removeItem(STORAGE_KEY_GIST_TOKEN);
-      localStorage.removeItem(STORAGE_KEY_GIST_ID);
-      updateSyncIndicator();
-      closeSyncModal();
-      showToast('클라우드 동기화 연결이 해제되었습니다.');
-    }
-
-    // 기존 saveProgress 덮어쓰기 (로컬 저장 + 자동 클라우드 업로드)
-    const _origSaveProgress = saveProgress;
-    saveProgress = function () {
-      _origSaveProgress();
-      clearTimeout(window._gistPushTimer);
-      window._gistPushTimer = setTimeout(() => pushToGist(), 600);
-    };
-
+    // Initial Render & Cloud Sync Bootstrap
     updateSyncIndicator();
-    if (state.gistToken) pullFromGist(true);
-    
-    // Initial Render
     goHome();
+    if (state.gistToken) {
+      pullFromGist(true);
+    }
   </script>
 </body>
 </html>
