@@ -137,7 +137,7 @@
 
   <script>
     // =========================================================================
-    // 1. COMPLETE VOCABULARY DATASET (PART 1 + ALL PART 2 + EXTRA 5 TERMS)
+    // 1. COMPLETE VOCABULARY DATASET (PART 1 + ALL PART 2)
     // =========================================================================
     const VOCAB_DATA = [
       // --- PART 1: 주의 어휘 & 숙어 (25개) ---
@@ -1180,7 +1180,7 @@
         category: '② 심리 · 감정 · 도덕 철학',
         shortCat: '② 심리·철학',
         koreanMeanings: ['자기 억제', '고행', '굴욕'],
-        synonyms: [{ en: 'humiliation', ko: '굴욕' }, { en: 'self-denial', ko: '자기 부정, 극기' }, { en: 'asceticism', ko: '금욕주의' }]
+        synonyms: [{ en: 'humiliation', ko: '굴욕' }, { en: 'self-denial', ko: '자기 부정' }, { en: 'asceticism', ko: '금욕' }]
       },
       {
         id: 's2_38',
@@ -2149,202 +2149,202 @@
     ];
 
     // =========================================================================
-    // 1-2. ADDITIONAL VOCABULARY MERGE (ALL SYNONYM MEANINGS AUDITED & FIXED)
+    // 1-2. ADDITIONAL VOCABULARY MERGE (ACCURATE 1:1 SYNONYM MAPPING)
     // =========================================================================
     const EXTRA_VOCAB_LIST = [
       // 정치·사회
-      { word: 'autonomy', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['자율성'], syns: [{ en: 'independence', ko: '독립성' }, { en: 'self-governance', ko: '자치' }, { en: 'self-determination', ko: '자기결정권' }] },
-      { word: 'sovereignty', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['주권'], syns: [{ en: 'supremacy', ko: '최고 권력, 패권' }, { en: 'independence', ko: '독립' }, { en: 'dominion', ko: '통치권, 주권' }] },
+      { word: 'autonomy', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['자율성'], syns: [{ en: 'independence', ko: '독립성' }, { en: 'self-governance', ko: '자치' }, { en: 'self-determination', ko: '자기 결정권' }] },
+      { word: 'sovereignty', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['주권'], syns: [{ en: 'supremacy', ko: '최고 권력, 패권' }, { en: 'independence', ko: '독립' }, { en: 'dominion', ko: '통치권' }] },
       { word: 'legitimacy', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['정당성'], syns: [{ en: 'legality', ko: '합법성' }, { en: 'validity', ko: '타당성' }, { en: 'lawfulness', ko: '적법성' }] },
-      { word: 'hegemony', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['패권'], syns: [{ en: 'dominance', ko: '지배, 우위' }, { en: 'supremacy', ko: '패권, 우월' }, { en: 'ascendancy', ko: '우세, 지배권' }] },
+      { word: 'hegemony', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['패권'], syns: [{ en: 'dominance', ko: '지배, 우세' }, { en: 'supremacy', ko: '패권, 우위' }, { en: 'ascendancy', ko: '우세, 지배권' }] },
       { word: 'bureaucracy', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['관료제'], syns: [{ en: 'red tape', ko: '번문욕례, 과도한 형식주의' }, { en: 'officialdom', ko: '관료 사회' }, { en: 'administration', ko: '행정, 관리' }] },
       { word: 'ideology', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['이념'], syns: [{ en: 'doctrine', ko: '교리, 주의' }, { en: 'belief system', ko: '신념 체계' }, { en: 'creed', ko: '신조' }] },
       { word: 'inequality', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['불평등'], syns: [{ en: 'disparity', ko: '격차' }, { en: 'imbalance', ko: '불균형' }, { en: 'inequity', ko: '불공평' }] },
-      { word: 'disparity', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['격차'], syns: [{ en: 'gap', ko: '간극, 격차' }, { en: 'discrepancy', ko: '불일치, 차이' }, { en: 'imbalance', ko: '불균형' }] },
+      { word: 'disparity', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['격차'], syns: [{ en: 'gap', ko: '간극' }, { en: 'discrepancy', ko: '불일치, 차이' }, { en: 'imbalance', ko: '불균형' }] },
       { word: 'marginalize', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['소외시키다'], syns: [{ en: 'sideline', ko: '소외시키다, 제외하다' }, { en: 'exclude', ko: '배제하다' }, { en: 'relegate', ko: '격하시키다, 밀어내다' }] },
-      { word: 'stratification', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['계층화'], syns: [{ en: 'layering', ko: '층화' }, { en: 'classification', ko: '분류' }, { en: 'hierarchy', ko: '위계질서' }] },
-      { word: 'welfare', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['복지'], syns: [{ en: 'well-being', ko: '안녕, 복지' }, { en: 'social security', ko: '사회 보장' }, { en: 'benefit', ko: '혜택, 수당' }] },
+      { word: 'stratification', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['계층화'], syns: [{ en: 'layering', ko: '층위 형성' }, { en: 'classification', ko: '분류, 등급화' }, { en: 'hierarchy', ko: '위계질서' }] },
+      { word: 'welfare', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['복지'], syns: [{ en: 'well-being', ko: '안녕, 복지' }, { en: 'social security', ko: '사회 보장' }, { en: 'benefit', ko: '혜택' }] },
       { word: 'regulation', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['규제'], syns: [{ en: 'rule', ko: '규칙' }, { en: 'control', ko: '통제' }, { en: 'restriction', ko: '제한' }] },
       { word: 'mandate', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['권한', '명령'], syns: [{ en: 'order', ko: '명령' }, { en: 'authority', ko: '권한' }, { en: 'directive', ko: '지시, 명령' }] },
-      { word: 'consensus', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['합의'], syns: [{ en: 'agreement', ko: '합의, 동의' }, { en: 'accord', ko: '일치, 합의' }, { en: 'unanimity', ko: '만장일치' }] },
+      { word: 'consensus', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['합의'], syns: [{ en: 'agreement', ko: '동의, 합의' }, { en: 'accord', ko: '일치, 협정' }, { en: 'unanimity', ko: '만장일치' }] },
       { word: 'dissent', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['반대', '이견'], syns: [{ en: 'disagreement', ko: '의견 불일치' }, { en: 'opposition', ko: '반대' }, { en: 'objection', ko: '이의 제기' }] },
       { word: 'coercion', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['강압'], syns: [{ en: 'compulsion', ko: '강제' }, { en: 'force', ko: '강제력, 물리력' }, { en: 'duress', ko: '강박, 협박' }] },
       { word: 'reform', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['개혁'], syns: [{ en: 'overhaul', ko: '전면 개편' }, { en: 'restructuring', ko: '구조 조정' }, { en: 'improvement', ko: '개선' }] },
       { word: 'scrutiny', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['면밀한 조사'], syns: [{ en: 'examination', ko: '조사, 검토' }, { en: 'inspection', ko: '점검, 사찰' }, { en: 'analysis', ko: '분석' }] },
       { word: 'accountability', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['책임성'], syns: [{ en: 'responsibility', ko: '책임' }, { en: 'answerability', ko: '해명 책임' }, { en: 'liability', ko: '법적 책임' }] },
-      { word: 'transparency', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['투명성'], syns: [{ en: 'openness', ko: '개방성, 투명성' }, { en: 'clarity', ko: '명확성' }, { en: 'candor', ko: '솔직함' }] },
-      { word: 'discrimination', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['차별'], syns: [{ en: 'bias', ko: '편견' }, { en: 'prejudice', ko: '선입견' }, { en: 'segregation', ko: '분리, 격리 (인종 차별)' }] },
-      { word: 'prejudice', shortCat: '② 심리·철학', category: '② 심리 · 감정 · 도덕 철학', ko: ['편견'], syns: [{ en: 'bias', ko: '편향' }, { en: 'bigotry', ko: '편협함' }, { en: 'preconception', ko: '선입견' }] },
+      { word: 'transparency', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['투명성'], syns: [{ en: 'openness', ko: '개방성' }, { en: 'clarity', ko: '명확성' }, { en: 'candor', ko: '솔직함' }] },
+      { word: 'discrimination', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['차별'], syns: [{ en: 'bias', ko: '편향' }, { en: 'prejudice', ko: '편견' }, { en: 'segregation', ko: '분리, 격리 (인종 차별)' }] },
+      { word: 'prejudice', shortCat: '② 심리·철학', category: '② 심리 · 감정 · 도덕 철학', ko: ['편견'], syns: [{ en: 'bias', ko: '편견' }, { en: 'bigotry', ko: '편협한 고집' }, { en: 'preconception', ko: '선입견' }] },
       { word: 'stereotype', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['고정관념'], syns: [{ en: 'preconception', ko: '선입견' }, { en: 'cliché', ko: '상투적 문구, 진부한 표현' }, { en: 'generalization', ko: '일반화' }] },
-      { word: 'solidarity', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['연대'], syns: [{ en: 'unity', ko: '단결, 통합' }, { en: 'cohesion', ko: '결속력' }, { en: 'fellowship', ko: '동료애, 유대' }] },
+      { word: 'solidarity', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['연대'], syns: [{ en: 'unity', ko: '통합, 단결' }, { en: 'cohesion', ko: '결속, 응집력' }, { en: 'fellowship', ko: '동료애, 유대' }] },
       { word: 'institution', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['제도'], syns: [{ en: 'establishment', ko: '기관, 체제' }, { en: 'organization', ko: '조직' }, { en: 'system', ko: '체계' }] },
 
       // 경제
-      { word: 'scarcity', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['희소성'], syns: [{ en: 'shortage', ko: '부족' }, { en: 'dearth', ko: '결핍, 부족' }, { en: 'scantiness', ko: '부족함' }] },
-      { word: 'allocation', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['배분'], syns: [{ en: 'distribution', ko: '분배' }, { en: 'allotment', ko: '할당' }, { en: 'apportionment', ko: '배분' }] },
-      { word: 'incentive', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['유인'], syns: [{ en: 'motivation', ko: '동기 부여' }, { en: 'stimulus', ko: '자극' }, { en: 'inducement', ko: '유인책' }] },
-      { word: 'surplus', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['잉여'], syns: [{ en: 'excess', ko: '초과, 과잉' }, { en: 'glut', ko: '공급 과잉' }, { en: 'overage', ko: '잉여량' }] },
-      { word: 'deficit', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['적자'], syns: [{ en: 'shortfall', ko: '부족분' }, { en: 'deficiency', ko: '결핍, 부족' }, { en: 'loss', ko: '손실' }] },
-      { word: 'inflation', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['물가 상승', '인플레이션'], syns: [{ en: 'price rise', ko: '물가 상승' }, { en: 'escalation', ko: '급등, 확대' }] },
-      { word: 'recession', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['불황', '경기 후퇴'], syns: [{ en: 'downturn', ko: '경기 하강' }, { en: 'slump', ko: '침체, 부진' }, { en: 'depression', ko: '불황' }] },
-      { word: 'monopoly', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['독점'], syns: [{ en: 'exclusive control', ko: '배타적 지배' }, { en: 'domination', ko: '지배' }, { en: 'cartel', ko: '기업 연합, 담합' }] },
-      { word: 'commodity', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['상품'], syns: [{ en: 'goods', ko: '재화, 상품' }, { en: 'merchandise', ko: '상품' }, { en: 'product', ko: '제품' }] },
+      { word: 'scarcity', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['희소성'], syns: [{ en: 'shortage', ko: '부족' }, { en: 'dearth', ko: '결핍, 기근' }, { en: 'scantiness', ko: '부족함' }] },
+      { word: 'allocation', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['배분'], syns: [{ en: 'distribution', ko: '분배' }, { en: 'allotment', ko: '할당' }, { en: 'apportionment', ko: '배분, 할당' }] },
+      { word: 'incentive', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['유인'], syns: [{ en: 'motivation', ko: '동기 부여' }, { en: 'stimulus', ko: '자극, 촉진제' }, { en: 'inducement', ko: '유인책' }] },
+      { word: 'surplus', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['잉여'], syns: [{ en: 'excess', ko: '초과, 과잉' }, { en: 'glut', ko: '공급 과잉' }, { en: 'overage', ko: '초과분' }] },
+      { word: 'deficit', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['적자'], syns: [{ en: 'shortfall', ko: '부족액' }, { en: 'deficiency', ko: '결핍, 부족' }, { en: 'loss', ko: '손실' }] },
+      { word: 'inflation', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['물가 상승'], syns: [{ en: 'price rise', ko: '가격 상승' }, { en: 'escalation', ko: '단계적 확대, 급등' }] },
+      { word: 'recession', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['불황'], syns: [{ en: 'downturn', ko: '경기 하강' }, { en: 'slump', ko: '부진, 침체' }, { en: 'depression', ko: '불황, 침체' }] },
+      { word: 'monopoly', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['독점'], syns: [{ en: 'exclusive control', ko: '배타적 지배' }, { en: 'domination', ko: '지배' }, { en: 'cartel', ko: '기업 연합, 카르텔' }] },
+      { word: 'commodity', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['상품'], syns: [{ en: 'goods', ko: '상품, 재화' }, { en: 'merchandise', ko: '상품' }, { en: 'product', ko: '제품' }] },
       { word: 'consumption', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['소비'], syns: [{ en: 'spending', ko: '지출' }, { en: 'use', ko: '사용' }, { en: 'utilization', ko: '활용' }] },
-      { word: 'productivity', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['생산성'], syns: [{ en: 'efficiency', ko: '효율성' }, { en: 'output', ko: '산출량' }, { en: 'yield', ko: '수확량, 산출' }] },
+      { word: 'productivity', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['생산성'], syns: [{ en: 'efficiency', ko: '효율성' }, { en: 'output', ko: '생산량, 산출' }, { en: 'yield', ko: '수확량, 산출량' }] },
       { word: 'affluence', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['풍요'], syns: [{ en: 'wealth', ko: '부, 재산' }, { en: 'prosperity', ko: '번영' }, { en: 'abundance', ko: '풍부함' }] },
       { word: 'poverty', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['빈곤'], syns: [{ en: 'destitution', ko: '극빈' }, { en: 'deprivation', ko: '박탈, 궁핍' }, { en: 'penury', ko: '극심한 가난' }] },
-      { word: 'subsidy', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['보조금'], syns: [{ en: 'grant', ko: '지원금, 보조금' }, { en: 'aid', ko: '원조' }, { en: 'financial support', ko: '재정 지원' }] },
-      { word: 'tariff', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['관세'], syns: [{ en: 'duty', ko: '관세, 세금' }, { en: 'levy', ko: '부과금, 세금' }, { en: 'tax', ko: '세금' }] },
+      { word: 'subsidy', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['보조금'], syns: [{ en: 'grant', ko: '보조금, 교부금' }, { en: 'aid', ko: '원조, 지원' }, { en: 'financial support', ko: '재정 지원' }] },
+      { word: 'tariff', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['관세'], syns: [{ en: 'duty', ko: '세금, 관세' }, { en: 'levy', ko: '부과금, 세금' }, { en: 'tax', ko: '세금' }] },
       { word: 'speculation', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['투기', '추측'], syns: [{ en: 'gambling', ko: '도박, 투기' }, { en: 'venture', ko: '모험적 사업' }, { en: 'risk-taking', ko: '위험 감수' }] },
-      { word: 'depreciation', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['가치 하락', '감가상각'], syns: [{ en: 'devaluation', ko: '평가 절하' }, { en: 'decline', ko: '하락' }, { en: 'decrease', ko: '감소' }] },
-      { word: 'fiscal', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['재정의'], syns: [{ en: 'financial', ko: '재무의' }, { en: 'monetary', ko: '통화의, 화폐의' }, { en: 'budgetary', ko: '예산의' }] },
-      { word: 'austerity', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['긴축', '내핍'], syns: [{ en: 'frugality', ko: '검소함, 절약' }, { en: 'belt-tightening', ko: '허리띠 졸라매기, 긴축' }, { en: 'restraint', ko: '억제, 자제' }] },
-      { word: 'entrepreneur', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['기업가'], syns: [{ en: 'businessperson', ko: '사업가' }, { en: 'founder', ko: '창업자' }, { en: 'innovator', ko: '혁신가' }] },
+      { word: 'depreciation', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['가치 하락'], syns: [{ en: 'devaluation', ko: '평가 절하' }, { en: 'decline', ko: '하락, 감소' }, { en: 'decrease', ko: '감소' }] },
+      { word: 'fiscal', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['재정의'], syns: [{ en: 'financial', ko: '재무의' }, { en: 'monetary', ko: '통화의, 금전적인' }, { en: 'budgetary', ko: '예산의' }] },
+      { word: 'austerity', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['긴축'], syns: [{ en: 'frugality', ko: '검소, 절약' }, { en: 'belt-tightening', ko: '허리띠 졸라매기, 긴축' }, { en: 'restraint', ko: '억제, 자제' }] },
+      { word: 'entrepreneur', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['기업가'], syns: [{ en: 'businessperson', ko: '사업가' }, { en: 'founder', ko: '창립자' }, { en: 'innovator', ko: '혁신가' }] },
 
       // 사회·문화 개념
-      { word: 'phenomenon', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['현상'], syns: [{ en: 'occurrence', ko: '사건, 발생' }, { en: 'event', ko: '사건' }, { en: 'marvel', ko: '경이로운 현상' }] },
+      { word: 'phenomenon', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['현상'], syns: [{ en: 'occurrence', ko: '발생, 사건' }, { en: 'event', ko: '사건' }, { en: 'marvel', ko: '경이로운 일' }] },
       { word: 'norm', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['규범'], syns: [{ en: 'standard', ko: '기준' }, { en: 'convention', ko: '관습' }, { en: 'rule', ko: '규칙' }] },
       { word: 'convention', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['관습'], syns: [{ en: 'custom', ko: '관습, 풍습' }, { en: 'tradition', ko: '전통' }, { en: 'practice', ko: '관행' }] },
       { word: 'hierarchy', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['위계'], syns: [{ en: 'ranking', ko: '순위, 서열' }, { en: 'pecking order', ko: '서열 구조' }, { en: 'chain of command', ko: '지휘 계통' }] },
       { word: 'globalization', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['세계화'], syns: [{ en: 'internationalization', ko: '국제화' }, { en: 'worldwide integration', ko: '전 세계적 통합' }] },
-      { word: 'migration', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['이주', '이동'], syns: [{ en: 'relocation', ko: '이전, 이주' }, { en: 'resettlement', ko: '재정착' }, { en: 'movement', ko: '이동' }] },
+      { word: 'migration', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['이주'], syns: [{ en: 'relocation', ko: '이주, 재배치' }, { en: 'resettlement', ko: '재정착' }, { en: 'movement', ko: '이동' }] },
       { word: 'demographic', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['인구통계의'], syns: [{ en: 'population-related', ko: '인구 관련의' }, { en: 'statistical', ko: '통계적인' }] },
-      { word: 'identity', shortCat: '② 심리·철학', category: '② 심리 · 감정 · 도덕 철학', ko: ['정체성'], syns: [{ en: 'individuality', ko: '개성, 개별성' }, { en: 'selfhood', ko: '자아성' }, { en: 'character', ko: '성격, 특성' }] },
-      { word: 'alienation', shortCat: '② 심리·철학', category: '② 심리 · 감정 · 도덕 철학', ko: ['소외'], syns: [{ en: 'estrangement', ko: '소외, 소원함' }, { en: 'isolation', ko: '고립' }, { en: 'detachment', ko: '분리, 초연' }] },
+      { word: 'identity', shortCat: '② 심리·철학', category: '② 심리 · 감정 · 도덕 철학', ko: ['정체성'], syns: [{ en: 'individuality', ko: '개성' }, { en: 'selfhood', ko: '자아' }, { en: 'character', ko: '성격, 특성' }] },
+      { word: 'alienation', shortCat: '② 심리·철학', category: '② 심리 · 감정 · 도덕 철학', ko: ['소외'], syns: [{ en: 'estrangement', ko: '소외' }, { en: 'isolation', ko: '고립' }, { en: 'detachment', ko: '분리' }] },
       { word: 'conformity', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['순응'], syns: [{ en: 'compliance', ko: '준수, 순응' }, { en: 'obedience', ko: '복종' }, { en: 'conventionality', ko: '관습 따르기' }] },
       { word: 'deviance', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['일탈'], syns: [{ en: 'deviation', ko: '일탈, 벗어남' }, { en: 'abnormality', ko: '비정상' }, { en: 'nonconformity', ko: '비순응' }] },
-      { word: 'surveillance', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['감시'], syns: [{ en: 'monitoring', ko: '감시, 모니터링' }, { en: 'observation', ko: '관찰' }, { en: 'supervision', ko: '감독' }] },
-      { word: 'privacy', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['사생활'], syns: [{ en: 'seclusion', ko: '은둔, 격리' }, { en: 'confidentiality', ko: '기밀성, 비밀 유지' }, { en: 'solitude', ko: '고독, 혼자 있음' }] },
-      { word: 'literacy', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['문해력'], syns: [{ en: 'reading ability', ko: '읽기 능력' }, { en: 'competence', ko: '역량, 능력' }, { en: 'education', ko: '교육' }] },
+      { word: 'surveillance', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['감시'], syns: [{ en: 'monitoring', ko: '감시, 추적 관찰' }, { en: 'observation', ko: '관찰' }, { en: 'supervision', ko: '감독' }] },
+      { word: 'privacy', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['사생활'], syns: [{ en: 'seclusion', ko: '은둔, 차단' }, { en: 'confidentiality', ko: '기밀성' }, { en: 'solitude', ko: '고독, 혼자 있음' }] },
+      { word: 'literacy', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['문해력'], syns: [{ en: 'reading ability', ko: '독해 능력' }, { en: 'competence', ko: '역량, 능력' }, { en: 'education', ko: '교육, 교양' }] },
       { word: 'paradigm', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['패러다임'], syns: [{ en: 'model', ko: '모형, 모델' }, { en: 'pattern', ko: '양식, 패턴' }, { en: 'framework', ko: '틀, 체계' }] },
-      { word: 'dichotomy', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['이분법'], syns: [{ en: 'division', ko: '분할, 분열' }, { en: 'split', ko: '분열, 양분' }, { en: 'polarization', ko: '양극화' }] },
+      { word: 'dichotomy', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['이분법'], syns: [{ en: 'division', ko: '분할' }, { en: 'split', ko: '분열, 나뉨' }, { en: 'polarization', ko: '양극화' }] },
       { word: 'framework', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['틀'], syns: [{ en: 'structure', ko: '구조' }, { en: 'scheme', ko: '체계, 계획' }, { en: 'outline', ko: '개요, 윤곽' }] },
       { word: 'discourse', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['담론'], syns: [{ en: 'discussion', ko: '토론, 논의' }, { en: 'dialogue', ko: '대화' }, { en: 'conversation', ko: '대화' }] },
-      { word: 'rhetoric', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['수사(학)'], syns: [{ en: 'oratory', ko: '웅변술' }, { en: 'eloquence', ko: '달변, 웅변' }, { en: 'persuasion', ko: '설득, 설득력' }] },
+      { word: 'rhetoric', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['수사(학)'], syns: [{ en: 'oratory', ko: '웅변술' }, { en: 'eloquence', ko: '웅변, 유창함' }, { en: 'persuasion', ko: '설득, 설득력' }] },
       { word: 'commodification', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['상품화'], syns: [{ en: 'commercialization', ko: '상업화' }, { en: 'marketization', ko: '시장화' }, { en: 'monetization', ko: '수익화, 화폐화' }] },
       { word: 'sustainability', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['지속가능성'], syns: [{ en: 'durability', ko: '내구성, 지속성' }, { en: 'viability', ko: '실행 가능성' }, { en: 'long-term maintainability', ko: '장기 유지 가능성' }] },
-      { word: 'stigma', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['낙인'], syns: [{ en: 'shame', ko: '수치' }, { en: 'disgrace', ko: '불명예, 치욕' }, { en: 'taint', ko: '오명, 얼룩' }] },
+      { word: 'stigma', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['낙인'], syns: [{ en: 'shame', ko: '수치심' }, { en: 'disgrace', ko: '불명예' }, { en: 'taint', ko: '오점, 불명예' }] },
 
       // 사고·논증
-      { word: 'paradox', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['역설'], syns: [{ en: 'contradiction', ko: '모순' }, { en: 'anomaly', ko: '변칙, 이례' }, { en: 'absurdity', ko: '부조리' }] },
+      { word: 'paradox', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['역설'], syns: [{ en: 'contradiction', ko: '모순' }, { en: 'anomaly', ko: '변칙, 이례적 현상' }, { en: 'absurdity', ko: '부조리' }] },
       { word: 'dilemma', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['딜레마'], syns: [{ en: 'quandary', ko: '진퇴양난, 곤경' }, { en: 'predicament', ko: '곤경' }, { en: 'bind', ko: '난처한 상황' }] },
       { word: 'premise', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['전제'], syns: [{ en: 'assumption', ko: '가정' }, { en: 'presupposition', ko: '전제' }, { en: 'proposition', ko: '명제' }] },
-      { word: 'hypothesis', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['가설'], syns: [{ en: 'theory', ko: '이론' }, { en: 'conjecture', ko: '추측' }, { en: 'supposition', ko: '가정, 추측' }] },
-      { word: 'inference', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['추론'], syns: [{ en: 'deduction', ko: '연역, 추론' }, { en: 'conclusion', ko: '결론' }, { en: 'reasoning', ko: '추론, 논리' }] },
-      { word: 'implication', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['함의'], syns: [{ en: 'suggestion', ko: '시사, 암시' }, { en: 'consequence', ko: '결과, 영향' }, { en: 'ramification', ko: '파급 효과' }] },
+      { word: 'hypothesis', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['가설'], syns: [{ en: 'theory', ko: '이론' }, { en: 'conjecture', ko: '추측' }, { en: 'supposition', ko: '가정, 추정' }] },
+      { word: 'inference', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['추론'], syns: [{ en: 'deduction', ko: '연역, 추론' }, { en: 'conclusion', ko: '결론' }, { en: 'reasoning', ko: '추론, 논리적 사고' }] },
+      { word: 'implication', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['함의'], syns: [{ en: 'suggestion', ko: '암시, 시사' }, { en: 'consequence', ko: '결과, 영향' }, { en: 'ramification', ko: '파급 효과' }] },
       { word: 'assumption', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['가정'], syns: [{ en: 'presumption', ko: '추정' }, { en: 'supposition', ko: '추측' }, { en: 'premise', ko: '전제' }] },
-      { word: 'contradiction', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['모순'], syns: [{ en: 'inconsistency', ko: '불일치, 모순' }, { en: 'conflict', ko: '충돌, 상충' }, { en: 'discrepancy', ko: '불일치' }] },
+      { word: 'contradiction', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['모순'], syns: [{ en: 'inconsistency', ko: '불일치' }, { en: 'conflict', ko: '충돌' }, { en: 'discrepancy', ko: '불일치, 차이' }] },
       { word: 'ambiguity', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['모호성'], syns: [{ en: 'vagueness', ko: '모호함' }, { en: 'uncertainty', ko: '불확실성' }, { en: 'obscurity', ko: '불명료함' }] },
       { word: 'criterion', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['기준'], syns: [{ en: 'standard', ko: '기준' }, { en: 'benchmark', ko: '평가 기준' }, { en: 'yardstick', ko: '척도' }] },
-      { word: 'notion', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['개념'], syns: [{ en: 'idea', ko: '생각, 관념' }, { en: 'concept', ko: '개념' }, { en: 'belief', ko: '신념, 믿음' }] },
-      { word: 'perspective', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['관점'], syns: [{ en: 'viewpoint', ko: '시각, 관점' }, { en: 'standpoint', ko: '입장, 견지' }, { en: 'outlook', ko: '전망, 세계관' }] },
-      { word: 'fallacy', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['오류'], syns: [{ en: 'error', ko: '오류' }, { en: 'misconception', ko: '오해' }, { en: 'flawed reasoning', ko: '잘못된 추론' }] },
-      { word: 'rational', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['이성적인'], syns: [{ en: 'logical', ko: '논리적인' }, { en: 'reasonable', ko: '합리적인' }, { en: 'sensible', ko: '분별 있는, 합리적인' }] },
+      { word: 'notion', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['개념'], syns: [{ en: 'idea', ko: '생각, 관념' }, { en: 'concept', ko: '개념' }, { en: 'belief', ko: '믿음, 신념' }] },
+      { word: 'perspective', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['관점'], syns: [{ en: 'viewpoint', ko: '시각, 관점' }, { en: 'standpoint', ko: '입장' }, { en: 'outlook', ko: '견해, 전망' }] },
+      { word: 'fallacy', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['오류'], syns: [{ en: 'error', ko: '오류' }, { en: 'misconception', ko: '오해' }, { en: 'flawed reasoning', ko: '결함 있는 추론' }] },
+      { word: 'rational', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['이성적인'], syns: [{ en: 'logical', ko: '논리적인' }, { en: 'reasonable', ko: '합리적인' }, { en: 'sensible', ko: '분별 있는, 알아차리는' }] },
       { word: 'empirical', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['경험적인'], syns: [{ en: 'observational', ko: '관찰에 기반한' }, { en: 'experiential', ko: '경험상의' }, { en: 'practical', ko: '실제적인' }] },
       { word: 'inherent', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['내재된'], syns: [{ en: 'innate', ko: '타고난' }, { en: 'built-in', ko: '내장된, 고유한' }, { en: 'intrinsic', ko: '본질적인' }] },
       { word: 'intrinsic', shortCat: '② 심리·철학', category: '② 심리 · 감정 · 도덕 철학', ko: ['본질적인'], syns: [{ en: 'essential', ko: '필수적인, 본질적인' }, { en: 'inherent', ko: '내재된' }, { en: 'fundamental', ko: '근본적인' }] },
       { word: 'subjective', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['주관적인'], syns: [{ en: 'personal', ko: '개인적인' }, { en: 'biased', ko: '편향된' }, { en: 'individual', ko: '개별적인' }] },
-      { word: 'objective', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['객관적인'], syns: [{ en: 'impartial', ko: '공정한, 치우치지 않는' }, { en: 'unbiased', ko: '편견 없는' }, { en: 'neutral', ko: '중립적인' }] },
+      { word: 'objective', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['객관적인'], syns: [{ en: 'impartial', ko: '공정한' }, { en: 'unbiased', ko: '편견 없는' }, { en: 'neutral', ko: '중립적인' }] },
       { word: 'abstract', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['추상적인'], syns: [{ en: 'theoretical', ko: '이론적인' }, { en: 'conceptual', ko: '개념적인' }, { en: 'intangible', ko: '무형의' }] },
       { word: 'tangible', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['유형의'], syns: [{ en: 'concrete', ko: '구체적인' }, { en: 'palpable', ko: '만질 수 있는, 명백한' }, { en: 'material', ko: '물질적인' }] },
       { word: 'arbitrary', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['임의적인'], syns: [{ en: 'random', ko: '무작위의' }, { en: 'capricious', ko: '변덕스러운' }, { en: 'unreasoned', ko: '근거 없는' }] },
       { word: 'coherent', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['일관된'], syns: [{ en: 'consistent', ko: '일관된' }, { en: 'logical', ko: '논리적인' }, { en: 'cohesive', ko: '응집력 있는' }] },
-      { word: 'plausible', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['그럴듯한'], syns: [{ en: 'credible', ko: '신뢰할 수 있는' }, { en: 'believable', ko: '믿을 만한' }, { en: 'convincing', ko: '설득력 있는' }] },
-      { word: 'skeptical', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['회의적인'], syns: [{ en: 'doubtful', ko: '의심하는' }, { en: 'dubious', ko: '의구심을 품는' }, { en: 'suspicious', ko: '의심스러운' }] },
+      { word: 'plausible', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['그럴듯한'], syns: [{ en: 'credible', ko: '믿을 수 있는' }, { en: 'believable', ko: '신뢰할 수 있는' }, { en: 'convincing', ko: '설득력 있는' }] },
+      { word: 'skeptical', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['회의적인'], syns: [{ en: 'doubtful', ko: '의심하는' }, { en: 'dubious', ko: '의아해하는' }, { en: 'suspicious', ko: '의심스러운' }] },
 
       // 동사
-      { word: 'undermine', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['약화시키다'], syns: [{ en: 'weaken', ko: '약화시키다' }, { en: 'erode', ko: '침식하다, 약화시키다' }, { en: 'subvert', ko: '전복시키다' }] },
-      { word: 'exacerbate', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['악화시키다'], syns: [{ en: 'worsen', ko: '악화시키다' }, { en: 'aggravate', ko: '악화시키다' }, { en: 'intensify', ko: '심화시키다' }] },
-      { word: 'alleviate', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['완화하다'], syns: [{ en: 'relieve', ko: '덜어주다, 완화하다' }, { en: 'ease', ko: '누그러뜨리다' }, { en: 'lessen', ko: '줄이다' }] },
+      { word: 'undermine', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['약화시키다'], syns: [{ en: 'weaken', ko: '약화시키다' }, { en: 'erode', ko: '침식하다, 약화시키다' }, { en: 'subvert', ko: '전복하다, 훼손하다' }] },
+      { word: 'exacerbate', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['악화시키다'], syns: [{ en: 'worsen', ko: '악화시키다' }, { en: 'aggravate', ko: '심화시키다' }, { en: 'intensify', ko: '강화하다' }] },
+      { word: 'alleviate', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['완화하다'], syns: [{ en: 'relieve', ko: '덜어주다' }, { en: 'ease', ko: '완화하다' }, { en: 'lessen', ko: '줄이다' }] },
       { word: 'mitigate', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['경감하다'], syns: [{ en: 'reduce', ko: '줄이다' }, { en: 'soften', ko: '누그러뜨리다' }, { en: 'moderate', ko: '완화하다' }] },
       { word: 'perpetuate', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['영속시키다'], syns: [{ en: 'maintain', ko: '유지하다' }, { en: 'preserve', ko: '보존하다' }, { en: 'prolong', ko: '연장하다' }] },
       { word: 'foster', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['촉진하다'], syns: [{ en: 'promote', ko: '장려하다, 촉진하다' }, { en: 'encourage', ko: '격려하다' }, { en: 'cultivate', ko: '함양하다, 기르다' }] },
-      { word: 'hinder', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['방해하다'], syns: [{ en: 'obstruct', ko: '가로막다' }, { en: 'hamper', ko: '방해하다' }, { en: 'impede', ko: '저해하다' }] },
+      { word: 'hinder', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['방해하다'], syns: [{ en: 'obstruct', ko: '가로막다' }, { en: 'hamper', ko: '방해하다' }, { en: 'impede', ko: '지연시키다' }] },
       { word: 'impede', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['저해하다'], syns: [{ en: 'hinder', ko: '방해하다' }, { en: 'obstruct', ko: '가로막다' }, { en: 'block', ko: '차단하다' }] },
-      { word: 'advocate', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['옹호하다'], syns: [{ en: 'support', ko: '지지하다' }, { en: 'champion', ko: '옹호하다' }, { en: 'promote', ko: '장려하다' }] },
-      { word: 'refute', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['반박하다'], syns: [{ en: 'rebut', ko: '반박하다' }, { en: 'disprove', ko: '반증하다' }, { en: 'counter', ko: '반박하다, 대응하다' }] },
-      { word: 'endorse', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['지지하다'], syns: [{ en: 'support', ko: '지지하다' }, { en: 'approve', ko: '승인하다' }, { en: 'back', ko: '후원하다, 지지하다' }] },
-      { word: 'reinforce', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['강화하다'], syns: [{ en: 'strengthen', ko: '강화하다' }, { en: 'bolster', ko: '북돋우다, 강화하다' }, { en: 'fortify', ko: '강화하다' }] },
-      { word: 'attribute A to B', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['A를 B 탓으로 돌리다'], syns: [{ en: 'ascribe', ko: '~의 탓·특성으로 돌리다' }, { en: 'credit', ko: '공으로 돌리다' }, { en: 'assign', ko: '할당하다, 부여하다' }] },
-      { word: 'allocate', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['할당하다'], syns: [{ en: 'assign', ko: '배정하다' }, { en: 'allot', ko: '분배하다' }, { en: 'distribute', ko: '분배하다' }] },
-      { word: 'demonstrate', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['입증하다'], syns: [{ en: 'prove', ko: '증명하다' }, { en: 'show', ko: '보여주다' }, { en: 'establish', ko: '확립하다, 규명하다' }] },
-      { word: 'illustrate', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['보여주다'], syns: [{ en: 'exemplify', ko: '예시하다' }, { en: 'depict', ko: '묘사하다' }, { en: 'demonstrate', ko: '입증하다' }] },
-      { word: 'constitute', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['구성하다'], syns: [{ en: 'form', ko: '형성하다' }, { en: 'make up', ko: '구성하다' }, { en: 'comprise', ko: '포함하다, 구성하다' }] },
-      { word: 'facilitate', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['용이하게 하다'], syns: [{ en: 'ease', ko: '수월하게 하다' }, { en: 'enable', ko: '가능하게 하다' }, { en: 'expedite', ko: '촉진하다' }] },
+      { word: 'advocate', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['옹호하다'], syns: [{ en: 'support', ko: '지지하다' }, { en: 'champion', ko: '옹호하다' }, { en: 'promote', ko: '추진하다' }] },
+      { word: 'refute', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['반박하다'], syns: [{ en: 'rebut', ko: '반박하다' }, { en: 'disprove', ko: '틀렸음을 입증하다' }, { en: 'counter', ko: '대응하다, 반박하다' }] },
+      { word: 'endorse', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['지지하다'], syns: [{ en: 'support', ko: '지지하다' }, { en: 'approve', ko: '승인하다' }, { en: 'back', ko: '뒷받침하다' }] },
+      { word: 'reinforce', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['강화하다'], syns: [{ en: 'strengthen', ko: '강화하다' }, { en: 'bolster', ko: '북돋우다, 강화하다' }, { en: 'fortify', ko: '견고히 하다' }] },
+      { word: 'attribute A to B', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['A를 B 탓으로 돌리다'], syns: [{ en: 'ascribe', ko: '~의 탓·특성으로 돌리다' }, { en: 'credit', ko: '공으로 돌리다' }, { en: 'assign', ko: '할당하다' }] },
+      { word: 'allocate', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['할당하다'], syns: [{ en: 'assign', ko: '배정하다' }, { en: 'allot', ko: '할당하다' }, { en: 'distribute', ko: '분배하다' }] },
+      { word: 'demonstrate', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['입증하다'], syns: [{ en: 'prove', ko: '증명하다' }, { en: 'show', ko: '보여주다' }, { en: 'establish', ko: '규명하다' }] },
+      { word: 'illustrate', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['보여주다'], syns: [{ en: 'exemplify', ko: '예증하다' }, { en: 'depict', ko: '묘사하다' }, { en: 'demonstrate', ko: '입증하다' }] },
+      { word: 'constitute', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['구성하다'], syns: [{ en: 'form', ko: '형성하다' }, { en: 'make up', ko: '이루다' }, { en: 'comprise', ko: '구성하다' }] },
+      { word: 'facilitate', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['용이하게 하다'], syns: [{ en: 'ease', ko: '쉽게 하다' }, { en: 'enable', ko: '가능하게 하다' }, { en: 'expedite', ko: '촉진하다' }] },
       { word: 'compel', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['강요하다'], syns: [{ en: 'force', ko: '강요하다' }, { en: 'oblige', ko: '의무화하다' }, { en: 'coerce', ko: '강압하다' }] },
-      { word: 'deter', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['단념시키다'], syns: [{ en: 'discourage', ko: '단념시키다' }, { en: 'dissuade', ko: '만류하다' }, { en: 'prevent', ko: '막다, 예방하다' }] },
-      { word: 'evoke', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['불러일으키다'], syns: [{ en: 'provoke', ko: '유발하다' }, { en: 'summon', ko: '불러내다' }, { en: 'elicit', ko: '이끌어내다' }] },
-      { word: 'trigger', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['촉발하다'], syns: [{ en: 'spark', ko: '유발하다' }, { en: 'set off', ko: '촉발하다' }, { en: 'prompt', ko: '유도하다' }] },
+      { word: 'deter', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['단념시키다'], syns: [{ en: 'discourage', ko: '단념시키다, 막다' }, { en: 'dissuade', ko: '만류하다' }, { en: 'prevent', ko: '예방하다' }] },
+      { word: 'evoke', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['불러일으키다'], syns: [{ en: 'provoke', ko: '유발하다' }, { en: 'summon', ko: '소환하다, 떠올리다' }, { en: 'elicit', ko: '이끌어내다' }] },
+      { word: 'trigger', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['촉발하다'], syns: [{ en: 'spark', ko: '유발하다' }, { en: 'set off', ko: '일으키다' }, { en: 'prompt', ko: '촉발하다' }] },
       { word: 'emerge', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['부상하다'], syns: [{ en: 'arise', ko: '발생하다' }, { en: 'surface', ko: '표면화되다' }, { en: 'appear', ko: '나타나다' }] },
       { word: 'diminish', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['줄이다'], syns: [{ en: 'reduce', ko: '줄이다' }, { en: 'decrease', ko: '감소시키다' }, { en: 'lessen', ko: '덜다' }] },
-      { word: 'enhance', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['향상시키다'], syns: [{ en: 'improve', ko: '개선하다' }, { en: 'boost', ko: '증진시키다' }, { en: 'heighten', ko: '고조시키다' }] },
+      { word: 'enhance', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['향상시키다'], syns: [{ en: 'improve', ko: '개선하다' }, { en: 'boost', ko: '증진하다' }, { en: 'heighten', ko: '고조시키다' }] },
       { word: 'sustain', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['지속시키다'], syns: [{ en: 'maintain', ko: '유지하다' }, { en: 'support', ko: '지탱하다' }, { en: 'prolong', ko: '연장하다' }] },
-      { word: 'comply', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['준수하다'], syns: [{ en: 'obey', ko: '복종하다' }, { en: 'conform', ko: '순응하다' }, { en: 'abide by', ko: '~을 준수하다' }] },
-      { word: 'contend', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['주장하다'], syns: [{ en: 'argue', ko: '논증하다, 주장하다' }, { en: 'maintain', ko: '주장하다' }, { en: 'claim', ko: '주장하다' }] },
+      { word: 'comply', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['준수하다'], syns: [{ en: 'obey', ko: '복종하다' }, { en: 'conform', ko: '따르다, 순응하다' }, { en: 'abide by', ko: '~을 지키다' }] },
+      { word: 'contend', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['주장하다'], syns: [{ en: 'argue', ko: '논증하다' }, { en: 'maintain', ko: '주장하다' }, { en: 'claim', ko: '주장하다' }] },
       { word: 'speculate', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['추측하다'], syns: [{ en: 'guess', ko: '추측하다' }, { en: 'conjecture', ko: '추측하다' }, { en: 'surmise', ko: '짐작하다' }] },
-      { word: 'acknowledge', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['인정하다'], syns: [{ en: 'admit', ko: '시인하다' }, { en: 'recognize', ko: '인식하다, 인정하다' }, { en: 'concede', ko: '인정하다, 양보하다' }] },
-      { word: 'overlook', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['간과하다'], syns: [{ en: 'neglect', ko: '소홀히 하다' }, { en: 'miss', ko: '놓치다' }, { en: 'disregard', ko: '무시하다' }] },
+      { word: 'acknowledge', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['인정하다'], syns: [{ en: 'admit', ko: '인정하다' }, { en: 'recognize', ko: '인식하다' }, { en: 'concede', ko: '수긍하다' }] },
+      { word: 'overlook', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['간과하다'], syns: [{ en: 'neglect', ko: '방치하다, 소홀히 하다' }, { en: 'miss', ko: '놓치다' }, { en: 'disregard', ko: '무시하다' }] },
       { word: 'exploit', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['착취하다', '활용하다'], syns: [{ en: 'take advantage of', ko: '~을 이용하다' }, { en: 'utilize', ko: '활용하다' }, { en: 'abuse', ko: '남용하다, 학대하다' }] },
-      { word: 'convey', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['전달하다'], syns: [{ en: 'communicate', ko: '전달하다, 소통하다' }, { en: 'transmit', ko: '전송하다' }, { en: 'express', ko: '표현하다' }] },
+      { word: 'convey', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['전달하다'], syns: [{ en: 'communicate', ko: '전달하다' }, { en: 'transmit', ko: '전송하다' }, { en: 'express', ko: '표현하다' }] },
       { word: 'conceive', shortCat: '② 심리·철학', category: '② 심리 · 감정 · 도덕 철학', ko: ['생각해내다'], syns: [{ en: 'imagine', ko: '상상하다' }, { en: 'devise', ko: '고안하다' }, { en: 'envisage', ko: '마음에 그리다' }] },
       { word: 'assert', shortCat: '③ 행동·변화', category: '③ 행동 · 과정 · 변화 · 상호작용', ko: ['단언하다'], syns: [{ en: 'declare', ko: '선언하다' }, { en: 'claim', ko: '주장하다' }, { en: 'affirm', ko: '긍정하다, 단언하다' }] },
 
       // 형용사
       { word: 'ubiquitous', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['어디에나 있는'], syns: [{ en: 'omnipresent', ko: '편재하는, 어디에나 있는' }, { en: 'pervasive', ko: '만연한' }, { en: 'universal', ko: '보편적인' }] },
       { word: 'pervasive', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['만연한'], syns: [{ en: 'widespread', ko: '광범위한' }, { en: 'prevalent', ko: '널리 퍼진' }, { en: 'rife', ko: '만연한' }] },
-      { word: 'prevalent', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['널리 퍼진'], syns: [{ en: 'widespread', ko: '광범위한' }, { en: 'common', ko: '흔한, 공통의' }, { en: 'rampant', ko: '만연하는, 걷잡을 수 없는' }] },
+      { word: 'prevalent', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['널리 퍼진'], syns: [{ en: 'widespread', ko: '광범위한' }, { en: 'common', ko: '흔한, 공통의' }, { en: 'rampant', ko: '만연하는' }] },
       { word: 'inevitable', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['불가피한'], syns: [{ en: 'unavoidable', ko: '피할 수 없는' }, { en: 'inescapable', ko: '벗어날 수 없는' }, { en: 'certain', ko: '확실한' }] },
       { word: 'profound', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['깊은'], syns: [{ en: 'deep', ko: '깊은' }, { en: 'intense', ko: '강렬한' }, { en: 'far-reaching', ko: '광범위한 영향을 미치는' }] },
       { word: 'substantial', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['상당한'], syns: [{ en: 'considerable', ko: '상당한' }, { en: 'significant', ko: '중요한, 상당한' }, { en: 'sizable', ko: '꽤 큰' }] },
       { word: 'negligible', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['무시해도 될 만한'], syns: [{ en: 'insignificant', ko: '사소한' }, { en: 'trivial', ko: '하찮은' }, { en: 'minimal', ko: '최소한의' }] },
-      { word: 'redundant', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['불필요한'], syns: [{ en: 'superfluous', ko: '불필요한, 잉여의' }, { en: 'unnecessary', ko: '불필요한' }, { en: 'surplus', ko: '잉여의' }] },
+      { word: 'redundant', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['불필요한'], syns: [{ en: 'superfluous', ko: '불필요한, 여분의' }, { en: 'unnecessary', ko: '불필요한' }, { en: 'surplus', ko: '잉여의' }] },
       { word: 'ambivalent', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['양가적인'], syns: [{ en: 'conflicted', ko: '갈등하는' }, { en: 'undecided', ko: '결정하지 못한' }, { en: 'equivocal', ko: '모호한, 양면적인' }] },
-      { word: 'viable', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['실행 가능한'], syns: [{ en: 'workable', ko: '실행 가능한' }, { en: 'practicable', ko: '실행할 수 있는' }, { en: 'feasible', ko: '실현 가능한' }] },
-      { word: 'feasible', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['실현 가능한'], syns: [{ en: 'practicable', ko: '실행할 수 있는' }, { en: 'achievable', ko: '달성 가능한' }, { en: 'viable', ko: '실행 가능한' }] },
+      { word: 'viable', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['실행 가능한'], syns: [{ en: 'workable', ko: '작동 가능한' }, { en: 'practicable', ko: '실행할 수 있는' }, { en: 'feasible', ko: '실현 가능한' }] },
+      { word: 'feasible', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['실현 가능한'], syns: [{ en: 'practicable', ko: '실행 가능한' }, { en: 'achievable', ko: '달성 가능한' }, { en: 'viable', ko: '실행 가능한' }] },
       { word: 'adverse', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['불리한'], syns: [{ en: 'unfavorable', ko: '불리한' }, { en: 'harmful', ko: '해로운' }, { en: 'hostile', ko: '적대적인' }] },
       { word: 'detrimental', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['해로운'], syns: [{ en: 'harmful', ko: '해로운' }, { en: 'damaging', ko: '손상을 주는' }, { en: 'injurious', ko: '해로운' }] },
       { word: 'beneficial', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['이로운'], syns: [{ en: 'advantageous', ko: '유리한' }, { en: 'favorable', ko: '호의적인, 유리한' }, { en: 'helpful', ko: '도움이 되는' }] },
-      { word: 'obsolete', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['구식의'], syns: [{ en: 'outdated', ko: '시대에 뒤떨어진' }, { en: 'outmoded', ko: '유행이 지난' }, { en: 'antiquated', ko: '구식의' }] },
+      { word: 'obsolete', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['구식의'], syns: [{ en: 'outdated', ko: '시대에 뒤떨어진' }, { en: 'outmoded', ko: '구식의' }, { en: 'antiquated', ko: '낡은' }] },
       { word: 'contemporary', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['동시대의'], syns: [{ en: 'modern', ko: '현대의' }, { en: 'current', ko: '현재의' }, { en: 'present-day', ko: '오늘날의' }] },
       { word: 'conventional', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['관습적인'], syns: [{ en: 'traditional', ko: '전통적인' }, { en: 'orthodox', ko: '정통의' }, { en: 'customary', ko: '관례적인' }] },
       { word: 'radical', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['급진적인'], syns: [{ en: 'extreme', ko: '극단적인' }, { en: 'drastic', ko: '과감한, 급격한' }, { en: 'revolutionary', ko: '혁명적인' }] },
-      { word: 'moderate', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['온건한'], syns: [{ en: 'mild', ko: '온화한' }, { en: 'temperate', ko: '절제된, 온건한' }, { en: 'reasonable', ko: '합리적인' }] },
-      { word: 'explicit', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['명시적인'], syns: [{ en: 'clear', ko: '명확한' }, { en: 'definite', ko: '분명한' }, { en: 'express', ko: '명백한' }] },
+      { word: 'moderate', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['온건한'], syns: [{ en: 'mild', ko: '온화한' }, { en: 'temperate', ko: '절제하는, 온건한' }, { en: 'reasonable', ko: '합리적인' }] },
+      { word: 'explicit', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['명시적인'], syns: [{ en: 'clear', ko: '명확한' }, { en: 'definite', ko: '확실한' }, { en: 'express', ko: '명백한' }] },
       { word: 'implicit', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['암묵적인'], syns: [{ en: 'implied', ko: '암시된' }, { en: 'tacit', ko: '암묵적인' }, { en: 'unspoken', ko: '무언의' }] },
-      { word: 'inclusive', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['포괄적인'], syns: [{ en: 'comprehensive', ko: '포괄적인' }, { en: 'all-embracing', ko: '모든 것을 아우르는' }, { en: 'encompassing', ko: '아우르는' }] },
-      { word: 'exclusive', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['배타적인'], syns: [{ en: 'restricted', ko: '제한된' }, { en: 'select', ko: '선별된' }, { en: 'sole', ko: '유일한, 단독의' }] },
-      { word: 'fundamental', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['근본적인'], syns: [{ en: 'basic', ko: '기본적인' }, { en: 'essential', ko: '필수적인' }, { en: 'core', ko: '핵심적인' }] },
+      { word: 'inclusive', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['포괄적인'], syns: [{ en: 'comprehensive', ko: '포괄적인' }, { en: 'all-embracing', ko: '모든 것을 아우르는' }, { en: 'encompassing', ko: '포함하는' }] },
+      { word: 'exclusive', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['배타적인'], syns: [{ en: 'restricted', ko: '제한된' }, { en: 'select', ko: '선별된' }, { en: 'sole', ko: '단독의, 유일한' }] },
+      { word: 'fundamental', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['근본적인'], syns: [{ en: 'basic', ko: '기본적인' }, { en: 'essential', ko: '본질적인' }, { en: 'core', ko: '핵심적인' }] },
       { word: 'crucial', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['결정적인'], syns: [{ en: 'vital', ko: '필수적인' }, { en: 'critical', ko: '중대한' }, { en: 'pivotal', ko: '중추적인' }] },
       { word: 'distinct', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['뚜렷한'], syns: [{ en: 'clear', ko: '분명한' }, { en: 'separate', ko: '별개의' }, { en: 'noticeable', ko: '눈에 띄는' }] },
       { word: 'vulnerable', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['취약한'], syns: [{ en: 'susceptible', ko: '영향받기 쉬운' }, { en: 'exposed', ko: '노출된' }, { en: 'defenseless', ko: '무방비의' }] },
-      { word: 'sophisticated', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['정교한'], syns: [{ en: 'advanced', ko: '고도의' }, { en: 'complex', ko: '복잡한, 정교한' }, { en: 'refined', ko: '세련된' }] },
-      { word: 'homogeneous', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['동질적인'], syns: [{ en: 'uniform', ko: '균일한' }, { en: 'similar', ko: '유사한' }, { en: 'unvarying', ko: '변함없는' }] },
-      { word: 'diverse', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['다양한'], syns: [{ en: 'varied', ko: '다양한' }, { en: 'assorted', ko: '여러 가지의' }, { en: 'miscellaneous', ko: '다채로운, 잡다한' }] },
+      { word: 'sophisticated', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['정교한'], syns: [{ en: 'advanced', ko: '진보한' }, { en: 'complex', ko: '복잡한' }, { en: 'refined', ko: '세련된' }] },
+      { word: 'homogeneous', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['동질적인'], syns: [{ en: 'uniform', ko: '획일적인, 균일한' }, { en: 'similar', ko: '유사한' }, { en: 'unvarying', ko: '변함없는' }] },
+      { word: 'diverse', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['다양한'], syns: [{ en: 'varied', ko: '다양한' }, { en: 'assorted', ko: '여러 가지의' }, { en: 'miscellaneous', ko: '다방면의' }] },
       { word: 'legitimate', shortCat: '① 사회구조', category: '① 사회 구조 · 제도 · 규범', ko: ['합법적인', '정당한'], syns: [{ en: 'lawful', ko: '합법적인' }, { en: 'legal', ko: '법률상의' }, { en: 'valid', ko: '타당한' }] },
       { word: 'ethical', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['윤리적인'], syns: [{ en: 'moral', ko: '도덕적인' }, { en: 'principled', ko: '원칙 있는' }, { en: 'righteous', ko: '올바른' }] },
-      { word: 'pragmatic', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['실용적인'], syns: [{ en: 'practical', ko: '실용적인' }, { en: 'realistic', ko: '현실적인' }, { en: 'sensible', ko: '분별 있는' }] },
+      { word: 'pragmatic', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['실용적인'], syns: [{ en: 'practical', ko: '실제적인' }, { en: 'realistic', ko: '현실적인' }, { en: 'sensible', ko: '합리적인' }] },
       { word: 'tentative', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['잠정적인'], syns: [{ en: 'provisional', ko: '임시의, 잠정적인' }, { en: 'hesitant', ko: '주저하는' }, { en: 'uncertain', ko: '불확실한' }] },
       { word: 'rigid', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['경직된'], syns: [{ en: 'stiff', ko: '뻣뻣한, 경직된' }, { en: 'inflexible', ko: '융통성 없는' }, { en: 'strict', ko: '엄격한' }] },
-      { word: 'stagnant', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['정체된'], syns: [{ en: 'static', ko: '정적인' }, { en: 'sluggish', ko: '부진한, 침체된' }, { en: 'inactive', ko: '비활동적인' }] },
-      { word: 'elusive', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['파악하기 힘든'], syns: [{ en: 'evasive', ko: '회피하는' }, { en: 'intangible', ko: '파악하기 어려운' }, { en: 'hard to pin down', ko: '정확히 짚어내기 어려운' }] },
+      { word: 'stagnant', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['정체된'], syns: [{ en: 'static', ko: '정적인, 고정된' }, { en: 'sluggish', ko: '부진한, 침체된' }, { en: 'inactive', ko: '비활동적인' }] },
+      { word: 'elusive', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['파악하기 힘든'], syns: [{ en: 'evasive', ko: '회피하는' }, { en: 'intangible', ko: '파악하기 어려운' }, { en: 'hard to pin down', ko: '정확히 규정하기 힘든' }] },
 
       // 연결·논리 표현
-      { word: 'notwithstanding', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['~에도 불구하고'], syns: [{ en: 'despite', ko: '~에도 불구하고' }, { en: 'in spite of', ko: '~에도 불구하고' }, { en: 'regardless of', ko: '~와 상관없이' }] },
+      { word: 'notwithstanding', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['~에도 불구하고'], syns: [{ en: 'despite', ko: '~에도 불구하고' }, { en: 'in spite of', ko: '~에도 불구하고' }, { en: 'regardless of', ko: '~에 상관없이' }] },
       { word: 'albeit', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['비록 ~이지만'], syns: [{ en: 'although', ko: '비록 ~일지라도' }, { en: 'even though', ko: '비록 ~이지만' }, { en: 'though', ko: '~이긴 하지만' }] },
-      { word: 'whereas', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['~인 반면'], syns: [{ en: 'while', ko: '~인 반면에' }, { en: 'whilst', ko: '~인 한편' }, { en: 'although', ko: '비록 ~이지만' }] },
+      { word: 'whereas', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['~인 반면'], syns: [{ en: 'while', ko: '~인 반면에' }, { en: 'whilst', ko: '~인 반면' }, { en: 'although', ko: '비록 ~이지만' }] },
       { word: 'hence', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['따라서'], syns: [{ en: 'therefore', ko: '그러므로' }, { en: 'thus', ko: '따라서' }, { en: 'consequently', ko: '결과적으로' }] },
       { word: 'thereby', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['그로 인해'], syns: [{ en: 'by that means', ko: '그 수단에 의해' }, { en: 'in that way', ko: '그런 방식으로' }, { en: 'as a result', ko: '그 결과로' }] },
-      { word: 'nonetheless', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['그럼에도'], syns: [{ en: 'nevertheless', ko: '그럼에도 불구하고' }, { en: 'even so', ko: '그렇다 하더라도' }, { en: 'still', ko: '여전히, 그럼에도' }] },
-      { word: 'conversely', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['반대로'], syns: [{ en: 'on the contrary', ko: '그와는 반대로' }, { en: 'inversely', ko: '역으로' }, { en: 'vice versa', ko: '반대로도 마찬가지' }] },
-      { word: 'likewise', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['마찬가지로'], syns: [{ en: 'similarly', ko: '유사하게' }, { en: 'in the same way', ko: '마찬가지 방식으로' }, { en: 'equally', ko: '동등하게' }] },
+      { word: 'nonetheless', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['그럼에도'], syns: [{ en: 'nevertheless', ko: '그럼에도 불구하고' }, { en: 'even so', ko: '그렇더라도' }, { en: 'still', ko: '그럼에도' }] },
+      { word: 'conversely', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['반대로'], syns: [{ en: 'on the contrary', ko: '그와는 반대로' }, { en: 'inversely', ko: '반비례하여, 반대로' }, { en: 'vice versa', ko: '거꾸로도 마찬가지' }] },
+      { word: 'likewise', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['마찬가지로'], syns: [{ en: 'similarly', ko: '유사하게' }, { en: 'in the same way', ko: '같은 방식으로' }, { en: 'equally', ko: '동등하게' }] },
       { word: 'accordingly', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['그에 따라'], syns: [{ en: 'therefore', ko: '그러므로' }, { en: 'consequently', ko: '결과적으로' }, { en: 'correspondingly', ko: '그에 상응하여' }] },
-      { word: 'insofar as', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['~하는 한'], syns: [{ en: 'so far as', ko: '~하는 한에 있어서' }, { en: 'inasmuch as', ko: '~이므로, ~하는 한' }, { en: 'to the extent that', ko: '~하는 정도까지' }] },
-      { word: 'henceforth', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['이후로'], syns: [{ en: 'from now on', ko: '지금부터' }, { en: 'hereafter', ko: '앞으로' }, { en: 'from this point on', ko: '이 시점부터' }] },
+      { word: 'insofar as', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['~하는 한'], syns: [{ en: 'so far as', ko: '~하는 한' }, { en: 'inasmuch as', ko: '~이므로, ~하는 한' }, { en: 'to the extent that', ko: '~하는 정도까지' }] },
+      { word: 'henceforth', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['이후로'], syns: [{ en: 'from now on', ko: '지금부터' }, { en: 'hereafter', ko: '차후에' }, { en: 'from this point on', ko: '이 시점부터' }] },
       { word: 'whereby', shortCat: '④ 논리·기타', category: '④ 논리 전개 · 학술적 묘사 · 기타', ko: ['그것에 의해'], syns: [{ en: 'by which', ko: '그것에 의하여' }, { en: 'through which', ko: '그것을 통하여' }, { en: 'according to which', ko: '그것에 따라' }] }
     ];
 
     // =========================================================================
-    // 1-3. USER NEW VOCABULARY MERGE (DEDUPLICATED & SYNONYMS PROMOTED TO CARDS)
+    // 1-3. USER NEW VOCABULARY MERGE (DEDUPLICATED & TYPO-CORRECTED)
     // =========================================================================
     const USER_ADDED_VOCAB_LIST = [
       // 사회·정치·제도
@@ -2585,7 +2585,7 @@
 
     (function mergeAllExtraVocabulary() {
       const existingMap = new Map();
-      // 1. 기존 VOCAB_DATA 인덱스 구축 (괄호 앞 기본어 및 전체 문자열 매핑)
+      // 1. 기존 VOCAB_DATA 인덱스 구축
       VOCAB_DATA.forEach(item => {
         const fullKey = item.word.toLowerCase();
         existingMap.set(fullKey, item);
@@ -2600,7 +2600,7 @@
         if (baseKey === 'account for') existingMap.set('take into account', item);
       });
 
-      // 2. 기존 EXTRA_VOCAB_LIST 병합 (정확한 개별 유의어 뜻 사용)
+      // 2. 기존 EXTRA_VOCAB_LIST 병합 (1:1 정확 매핑된 유의어 객체 사용)
       let extraIdx = 1;
       EXTRA_VOCAB_LIST.forEach(entry => {
         const key = entry.word.toLowerCase();
@@ -2633,7 +2633,7 @@
         }
       });
 
-      // 3. 사용자 신규 요청 표제어 병합
+      // 3. 사용자 신규 요청 단어 리스트 병합
       let userIdx = 1;
       USER_ADDED_VOCAB_LIST.forEach(entry => {
         const key = entry.word.toLowerCase();
@@ -2666,42 +2666,48 @@
         }
       });
 
-      // 4. 모든 단어의 하위 유의어들도 중복 제외 후 독립된 단일 단어 카드로 추가하여 퀴즈에 단독 출제되도록 확장
+      // 4. 모든 단어의 유의어들(synonyms)도 각각 독립된 단일 문제 카드로 승격 (중복 제외)
       let synCardIdx = 1;
-      const baseSnapshot = [...VOCAB_DATA];
-      baseSnapshot.forEach(parentItem => {
-        if (!parentItem.synonyms || parentItem.synonyms.length === 0) return;
+      const snapshot = [...VOCAB_DATA];
+      snapshot.forEach(parentItem => {
+        if (!parentItem.synonyms) return;
         parentItem.synonyms.forEach(synObj => {
           const synKey = synObj.en.trim().toLowerCase();
           if (!synKey) return;
-
           if (existingMap.has(synKey)) {
             const target = existingMap.get(synKey);
             if (synObj.ko && !target.koreanMeanings.includes(synObj.ko)) {
               target.koreanMeanings.push(synObj.ko);
             }
-            const targetSynSet = new Set(target.synonyms.map(s => s.en.toLowerCase()));
-            const parentBase = parentItem.word.split('(')[0].trim();
-            if (!targetSynSet.has(parentBase.toLowerCase()) && parentBase.toLowerCase() !== synKey) {
-              target.synonyms.push({ en: parentBase, ko: parentItem.koreanMeanings[0] || '' });
+            const parentBaseWord = parentItem.word.split('(')[0].trim();
+            if (parentBaseWord.toLowerCase() !== synKey) {
+              const targetSynSet = new Set(target.synonyms.map(s => s.en.toLowerCase()));
+              if (!targetSynSet.has(parentBaseWord.toLowerCase())) {
+                target.synonyms.push({
+                  en: parentBaseWord,
+                  ko: parentItem.koreanMeanings[0] || ''
+                });
+              }
             }
           } else {
-            const formattedSyn = synObj.en.trim().charAt(0).toUpperCase() + synObj.en.trim().slice(1);
-            const parentBase = parentItem.word.split('(')[0].trim();
-            const relatedSyns = [{ en: parentBase, ko: parentItem.koreanMeanings[0] || '' }];
-            parentItem.synonyms.forEach(sibling => {
-              if (sibling.en.trim().toLowerCase() !== synKey) {
-                relatedSyns.push({ en: sibling.en, ko: sibling.ko });
-              }
-            });
-
+            const formattedSynWord = synObj.en.trim().charAt(0).toUpperCase() + synObj.en.trim().slice(1);
+            const parentBaseWord = parentItem.word.split('(')[0].trim();
+            const siblingSyns = parentItem.synonyms
+              .filter(s => s.en.trim().toLowerCase() !== synKey)
+              .map(s => ({ en: s.en, ko: s.ko }));
+            if (parentBaseWord.toLowerCase() !== synKey) {
+              siblingSyns.unshift({
+                en: parentBaseWord,
+                ko: parentItem.koreanMeanings[0] || ''
+              });
+            }
             const newSynCard = {
               id: `syn_${synCardIdx++}`,
-              word: formattedSyn,
+              word: formattedSynWord,
               category: parentItem.category,
               shortCat: parentItem.shortCat,
               koreanMeanings: synObj.ko ? [synObj.ko] : [...parentItem.koreanMeanings],
-              synonyms: relatedSyns
+              synonyms: siblingSyns
             };
             VOCAB_DATA.push(newSynCard);
             existingMap.set(synKey, newSynCard);
@@ -2719,10 +2725,22 @@
     const STORAGE_KEY_GIST_ID = 'yonsei_vocab_gist_id_v1';
     const GIST_FILENAME = 'yonsei_vocab_progress.json';
 
+    function safeLoadIdSet(key) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return new Set();
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? new Set(parsed) : new Set();
+      } catch (e) {
+        localStorage.removeItem(key);
+        return new Set();
+      }
+    }
+
     let state = {
       view: 'home', // 'home' | 'quiz' | 'mastery'
-      knownIds: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_KNOWN) || '[]')),
-      reviewIds: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY_REVIEW) || '[]')),
+      knownIds: safeLoadIdSet(STORAGE_KEY_KNOWN),
+      reviewIds: safeLoadIdSet(STORAGE_KEY_REVIEW),
       selectedCategory: 'ALL',
       gistToken: localStorage.getItem(STORAGE_KEY_GIST_TOKEN) || '',
       gistId: localStorage.getItem(STORAGE_KEY_GIST_ID) || '',
@@ -3021,7 +3039,7 @@
                   총 ${totalWords}개 기출 핵심 어휘 & 유의어
                 </h2>
                 <p class="text-sm text-slate-400 max-w-xl leading-relaxed">
-                  토익과 다르게 해석되는 PART 1 주의 어휘·숙어부터 사회과학 핵심 어휘와 개별 확장된 유의어 ${totalWords}개까지 한 번에 훈련하세요.
+                  토익과 다르게 해석되는 PART 1 주의 어휘·숙어부터 사회과학 핵심 어휘와 모든 개별 유의어 카드까지 한 번에 훈련하세요.
                 </p>
               </div>
 
@@ -3825,11 +3843,30 @@
       }
     });
 
-    // Initial Render & Cloud Sync Bootstrap
-    updateSyncIndicator();
-    goHome();
-    if (state.gistToken) {
-      pullFromGist(true);
+    // Initial Render & Cloud Sync Bootstrap (Protected against any runtime errors)
+    window.addEventListener('error', function (e) {
+      const app = document.getElementById('app');
+      if (app && !app.innerHTML.trim()) {
+        app.innerHTML = `<div class="p-6 bg-rose-950/40 border border-rose-500/40 rounded-2xl text-rose-200 text-sm">
+          화면 렌더링 중 오류가 발생했습니다: ${e.message}
+        </div>`;
+      }
+    });
+
+    try {
+      updateSyncIndicator();
+      goHome();
+      if (state.gistToken) {
+        pullFromGist(true);
+      }
+    } catch (err) {
+      console.error(err);
+      const app = document.getElementById('app');
+      if (app) {
+        app.innerHTML = `<div class="p-6 bg-rose-950/40 border border-rose-500/40 rounded-2xl text-rose-200 text-sm">
+          초기화 오류: ${err.message}
+        </div>`;
+      }
     }
   </script>
 </body>
