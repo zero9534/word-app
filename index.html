@@ -2714,6 +2714,84 @@
           }
         });
       });
+
+      // 5. 시험 3일 전 핵심 마무리용 엄선 필터링 (약 600개 정예 단어 유지)
+      const isCoreExamWord = (item) => {
+        // 1) 기출 표제어(p1_, s1_, s2_, s3_, s4_, ext_, usr_)는 전부 포함 (약 505개)
+        if (!item.id.startsWith('syn_')) return true;
+        // 2) 파생 유의어 카드 중에서는 핵심 단일 학술어·필수 연어만 엄선하여 약 600~630개 수준으로 압축
+        const w = item.word.trim();
+        const wordCount = w.split(/\s+/).length;
+        if (wordCount >= 3) return false;
+        if (/[~\/]/.test(w)) return false;
+        const highPrioritySyns = new Set([
+          'normlessness', 'brutality', 'outrage', 'communal', 'strife', 'discord',
+          'orthodox', 'customary', 'demotion', 'liberalization', 'abnormality',
+          'misconduct', 'nonconformity', 'aberrant', 'parity', 'impartiality',
+          'illicit', 'unjustified', 'disparity', 'inequity', 'establishment',
+          'righteousness', 'lawful', 'valid', 'justified', 'duty', 'responsibility',
+          'commitment', 'insularity', 'governmental', 'civic', 'restrict',
+          'supervisory', 'acculturation', 'inequitable', 'wrongful', 'aggression',
+          'amass', 'recipient', 'recession', 'slump', 'downturn', 'allocation',
+          'apportionment', 'budgetary', 'administration', 'supervision', 'viable',
+          'disproportionate', 'eager', 'craving', 'alluring', 'fellowship',
+          'intimacy', 'offensive', 'compassion', 'tolerate', 'withstand',
+          'morality', 'intolerant', 'apathetic', 'detached', 'greedy',
+          'unquenchable', 'voracious', 'invasive', 'endurance', 'perseverance',
+          'suppressed', 'tendency', 'inclination', 'disposition', 'bitterness',
+          'indignation', 'grudge', 'contentment', 'perception', 'agony',
+          'misery', 'anguish', 'susceptible', 'accomplish', 'attain', 'realize',
+          'embrace', 'endorse', 'sanction', 'stem', 'attribute', 'retaliate',
+          'convey', 'transmit', 'jeopardize', 'impair', 'envision', 'devise',
+          'rely', 'hinge', 'obtain', 'ascertain', 'fulfill', 'disturb',
+          'misrepresent', 'propel', 'appear', 'utilize', 'intensify', 'pinpoint',
+          'clarify', 'elucidate', 'indicate', 'signify', 'incorporate', 'merge',
+          'assert', 'claim', 'contemplate', 'ponder', 'impede', 'systematize',
+          'align', 'permeate', 'infiltrate', 'penalize', 'repress', 'suppress',
+          'restrain', 'stifle', 'provoke', 'ignite', 'navigate', 'capacity',
+          'capability', 'competence', 'attainment', 'premise', 'presumption',
+          'supposition', 'notion', 'outcome', 'originality', 'benchmark',
+          'yardstick', 'facet', 'implementation', 'realization', 'significance',
+          'detrimental', 'domain', 'sphere', 'circumstance', 'volatility',
+          'unfathomable', 'extensive', 'decisive', 'undue', 'immoderate',
+          'urgent', 'pressing', 'extrinsic', 'flawed', 'incompatible',
+          'confined', 'finite', 'principal', 'swift', 'conscious', 'refined',
+          'elaborate', 'precise', 'definite', 'rigid', 'stringent', 'abrupt',
+          'unmet', 'unrealized', 'absolute', 'diverse', 'immense', 'indispensable',
+          'consequently', 'therefore', 'unequally', 'unrestrictedly', 'moreover',
+          'boundlessly', 'immeasurably', 'rationally', 'restrictively',
+          'ostensibly', 'hence', 'ordinarily', 'eliminate', 'dispose of',
+          'give rise to', 'bring about', 'comply with', 'oblivious', 'deprivation',
+          'scheme', 'aware', 'mindful', 'sharpen', 'refine', 'depths',
+          'underprivileged', 'illuminate', 'consider', 'bear in mind',
+          'estrangement', 'isolation', 'coercion', 'compulsion', 'autonomy',
+          'sovereignty', 'hegemony', 'bureaucracy', 'red tape', 'stratification',
+          'consensus', 'dissent', 'scrutiny', 'accountability', 'transparency',
+          'discrimination', 'segregation', 'stereotype', 'solidarity', 'scarcity',
+          'incentive', 'surplus', 'deficit', 'monopoly', 'commodity', 'affluence',
+          'subsidy', 'tariff', 'austerity', 'paradigm', 'dichotomy', 'discourse',
+          'rhetoric', 'persuasion', 'commodification', 'stigma', 'paradox',
+          'dilemma', 'hypothesis', 'inference', 'contradiction', 'ambiguity',
+          'perspective', 'fallacy', 'rational', 'empirical', 'inherent',
+          'subjective', 'objective', 'tangible', 'arbitrary', 'plausible',
+          'skeptical', 'undermine', 'exacerbate', 'alleviate', 'mitigate',
+          'perpetuate', 'foster', 'hinder', 'advocate', 'refute', 'reinforce',
+          'facilitate', 'compel', 'deter', 'evoke', 'diminish', 'enhance',
+          'sustain', 'contend', 'speculate', 'acknowledge', 'overlook', 'exploit',
+          'ubiquitous', 'pervasive', 'prevalent', 'inevitable', 'profound',
+          'substantial', 'negligible', 'redundant', 'ambivalent', 'feasible',
+          'adverse', 'beneficial', 'obsolete', 'radical', 'moderate', 'explicit',
+          'inclusive', 'exclusive', 'distinct', 'homogeneous', 'ethical',
+          'pragmatic', 'tentative', 'stagnant', 'elusive', 'notwithstanding',
+          'albeit', 'whereas', 'thereby', 'nonetheless', 'conversely', 'likewise',
+          'insofar as', 'henceforth', 'whereby'
+        ]);
+        return highPrioritySyns.has(w.toLowerCase());
+      };
+
+      const filteredCore = VOCAB_DATA.filter(isCoreExamWord);
+      VOCAB_DATA.length = 0;
+      VOCAB_DATA.push(...filteredCore);
     })();
 
     // =========================================================================
